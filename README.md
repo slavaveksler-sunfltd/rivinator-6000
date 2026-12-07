@@ -16,6 +16,11 @@ Files never leave your browser: nothing is uploaded anywhere.
   - Nested view models start collapsed; the main one is open.
   - Every value is editable and every trigger can be fired.
   - Press **Space** to fire `activate` (unless you're typing in a field).
+- **Actions:** stand in for the game's code. Every event (a trigger the file fires) has a lightning button in the Data panel. Use it to add actions that run each time the event fires: **fire** a trigger that's set from code, or **set** a value that's set from code (any view model).
+  - An event with actions shows the button in violet with the number of actions, a violet bar on its row, and a bolt on its chip in Nested objects.
+  - When actions run, the trigger log shows them tagged `action`.
+  - Actions apply to this page only and never change the `.riv`. **Restart** keeps them; loading or closing a file, or reloading the page, clears them.
+  - **Export** in the top bar saves them as JSON. **Import** loads that file back, for the same file or one with the same names.
 - **Colors by type:** view model brown, number blue, string red, boolean yellow, enum purple, trigger green (fired from code), event cyan (fired by Rive, through actions or property groups bound object to source), qa_ triggers orange.
 - **How origins are read:** the inspector reads the data binds stored in the `.riv` itself. A property that a bind writes (target to source, or two-way) is set by Rive; everything else is set from code. If the file later fires or changes something it classified as set from code, it moves it over.
   - Besides data binds, state and transition "fire trigger" actions count as Rive firing a trigger, and name-based binds (property groups bound by name) are resolved through the file's name table.
