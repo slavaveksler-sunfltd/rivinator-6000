@@ -591,12 +591,12 @@ html.winter .bar { padding-top: 20px; }
 .actbtn.on { color: var(--act); border-color: var(--act); background: color-mix(in srgb, var(--act) 14%, var(--panel)); }
 .tr.big .actbtn { height: 26px; }
 .tr.trig.hasact { box-shadow: inset 3px 0 0 var(--act); }
-.chip .ab { display: none; width: 9px; height: 9px; flex: none; color: var(--act); }
-.chip .ab svg { display: block; width: 100%; height: 100%; }
+.chip.ev { border-radius: 5px 0 0 5px; }
 .chip.hasact { border-color: color-mix(in srgb, var(--act) 70%, transparent); }
-.chip.hasact .ab { display: block; }
+.actbtn.mini { height: 20px; min-width: 20px; margin-left: -5px; border-radius: 0 5px 5px 0; padding: 0 4px; font-size: 10px; flex: none; }
+.actbtn.mini svg { width: 10px; height: 10px; }
 .src.action { color: var(--act); background: color-mix(in srgb, var(--act) 14%, transparent); }
-.actpop { position: fixed; z-index: 55; width: min(440px, calc(100vw - 16px)); max-height: min(70vh, 560px); overflow: auto; display: grid; gap: 10px; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 36px rgba(0, 0, 0, .35); }
+.actpop { position: fixed; z-index: 55; width: min(460px, calc(100vw - 16px)); max-height: min(80vh, 640px); overflow: auto; display: grid; gap: 10px; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 36px rgba(0, 0, 0, .35); }
 .actpop .ah { display: flex; align-items: center; gap: 8px; }
 .actpop .ah .ic { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; color: var(--act); background: color-mix(in srgb, var(--act) 14%, transparent); flex: none; }
 .actpop .ah .ic svg { width: 13px; height: 13px; }
@@ -608,13 +608,30 @@ html.winter .bar { padding-top: 20px; }
 .actpop .hint { font-size: 11.5px; color: var(--muted); margin: 0; }
 .actpop .alist { display: grid; gap: 6px; }
 .actpop .aempty { font-size: 12px; color: var(--muted); padding: 10px; border: 1px dashed var(--line); border-radius: 8px; text-align: center; }
-.actpop .arow { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 26px; align-items: center; gap: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--raise); }
-.actpop .arow.fire { grid-template-columns: 34px minmax(0, 1fr) 26px; }
+.actpop .arow { display: grid; grid-template-columns: 34px minmax(0, 1fr) 26px; align-items: center; gap: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--raise); }
+.actpop .arow .aopts { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
+.actpop .arow .aopts .vbox { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; flex: 1 1 150px; min-width: 0; }
+.actpop .arow .aopts .vbox > input, .actpop .arow .aopts .vbox > select { flex: 1 1 90px; width: auto; }
+.actpop .arow .aopts .vbox input.rng { flex: 0 1 64px; width: 64px; }
+.actpop .arow .aopts .dly { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; white-space: nowrap; }
+.actpop .arow .aopts .dly input { width: 64px; height: 24px; font-size: 12px; text-align: right; }
+.actpop .arow .aopts .dly.on input { border-color: var(--act); }
+.actpop .dice { height: 26px; width: 28px; flex: none; display: grid; place-items: center; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; color: var(--muted); padding: 0; }
+.actpop .dice svg { width: 15px; height: 15px; }
+.actpop .dice:hover { border-color: var(--act); color: var(--act); }
+.actpop .dice[aria-pressed="true"] { color: var(--act); border-color: var(--act); background: color-mix(in srgb, var(--act) 14%, var(--panel)); }
+.actpop .pick { height: 22px; padding: 0 7px; border: 1px solid var(--line); background: var(--panel); border-radius: 11px; font: 500 11px var(--mono); color: var(--muted); }
+.actpop .pick[aria-pressed="true"] { color: var(--act); border-color: var(--act); background: color-mix(in srgb, var(--act) 12%, var(--panel)); }
+.actpop .rnote { font-size: 11px; color: var(--muted); }
+.actpop .scope { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; cursor: pointer; }
+.actpop .scope input { margin: 0; accent-color: var(--act); }
+.actpop .scope.on { border-color: var(--act); background: color-mix(in srgb, var(--act) 8%, transparent); }
+.actpop .scope span { color: var(--muted); font-size: 11px; margin-left: auto; text-align: right; }
+.actpop .asub { font: 600 10.5px var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 2px 0 -2px; }
 .actpop .arow .verb { font: 600 10px var(--sans); text-transform: uppercase; letter-spacing: .05em; text-align: center; border-radius: 4px; padding: 3px 0; }
 .actpop .arow.fire .verb { color: var(--t-trig); background: color-mix(in srgb, var(--t-trig) 14%, transparent); }
 .actpop .arow.set .verb { color: var(--t-num); background: color-mix(in srgb, var(--t-num) 14%, transparent); }
 .actpop .arow select, .actpop .arow input { height: 26px; min-width: 0; width: 100%; max-width: none; font-size: 12px; }
-.actpop .arow .vctl { width: 110px; }
 .actpop .arow.missing { border-color: var(--err); }
 .actpop .arow .rm { width: 26px; height: 26px; border: 0; background: none; color: var(--muted); border-radius: 6px; font-size: 15px; line-height: 1; }
 .actpop .arow .rm:hover { background: var(--err-soft); color: var(--err); }
@@ -849,9 +866,9 @@ const S = {
   root: null, tree: null, triggers: [], values: [], vmNodes: [], subs: [], pinned: null, vmRows: new Map(),
   hostPending: new Map(), collapsed: new Set(), logN: 0, logEntries: [], shots: [],
   thumbFile: null, thumbNative: null, abByVm: null, cards: [], cardOf: new Map(),
-  actions: new Map(), actPending: new Map(), trigByPath: new Map(), valByPath: new Map(),
+  actions: new Map(), actPending: new Map(), trigByPath: new Map(), valByPath: new Map(), actQueue: [],
 };
-(function tick(t) { S.frame++; if (t !== undefined) perfTick(t); window.__realRAF(tick); })();
+(function tick(t) { S.frame++; if (S.actQueue.length) runActQueue(); if (t !== undefined) perfTick(t); window.__realRAF(tick); })();
 
 const vnow = () => CLK.now();
 // Render at 2x or more: screenshots and recordings are only as sharp as the stage canvas.
@@ -1422,15 +1439,49 @@ function onTriggerInner(t) {
 
 /* ======================= actions ======================= */
 /* An event (a trigger the file fires) can be given actions: fire triggers or set values that are set from code, every time the
-   event fires. They live only in this page: Restart keeps them, loading or closing a file or reloading the page clears them,
-   and the .riv is never changed. Export / Import saves them as JSON. */
-const ACT = { el: null, path: '', btn: null };
-const actCount = (path) => (S.actions.get(path) || []).length;
-const isEventTrig = (t) => t && !(t.origin === 'runtime' || t.origin === 'unknown') && !t.qa;
-const actTargets = (kind, except) => kind === 'fire'
-  ? S.triggers.filter((t) => (t.origin === 'runtime' || t.origin === 'unknown') && t.acc && t.path !== except)
-  : S.values.filter((v) => (v.origin === 'runtime' || v.origin === 'unknown') && v.acc && ['number', 'integer', 'string', 'boolean', 'enumType', 'color'].includes(v.type));
+   event fires, right away or after a delay, with a fixed or a random value. They live only in this page: Restart keeps them,
+   loading or closing a file or reloading the page clears them, and the .riv is never changed. Export / Import saves them as JSON.
+   An event inside a nested object (Cup_2/user_click) can point at that object's own triggers and values (stored by their name
+   inside the object), and its actions can apply to every object of the same view model: Cup_n/user_click fires Cup_n's open_box.
+   S.actions keys: an event's path, or famKey(view model, path inside the object) for "all objects". */
+const ACT = { el: null, path: '', btn: null, all: false };
+const DICE = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2.4"/><circle cx="5.4" cy="5.4" r=".9" fill="currentColor" stroke="none"/><circle cx="10.6" cy="10.6" r=".9" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r=".9" fill="currentColor" stroke="none"/><circle cx="10.6" cy="5.4" r=".9" fill="currentColor" stroke="none"/><circle cx="5.4" cy="10.6" r=".9" fill="currentColor" stroke="none"/></svg>';
+const VAL_TYPES = ['number', 'integer', 'string', 'boolean', 'enumType', 'color'];
+const famKey = (vm, rel) => 'all\n' + vm + '\n' + rel;
+const isFamKey = (k) => k.startsWith('all\n');
+const famParts = (k) => { const p = k.split('\n'); return { vm: p[1], rel: p.slice(2).join('\n') }; };
+const isRtNode = (n) => n.origin === 'runtime' || n.origin === 'unknown';
+const isEventTrig = (t) => t && !isRtNode(t) && !t.qa;
+// the nested object an event sits in: a list item, or a view model right under the main (or root) view model; null for the main one
+function objOf(t) {
+  let n = t && t.parent;
+  while (n && n.kind === 'vm') {
+    if (n === S.tree || n === S.mainNode) return null;
+    const p = n.parent;
+    if (!n.isList && p && (p.isList || p === S.tree || p === S.mainNode)) return n;
+    n = p;
+  }
+  return null;
+}
+// the event's object, its path inside the object, the "all objects" key and every object of that view model that has the same event
+function famOf(t) {
+  const obj = objOf(t); if (!obj) return null;
+  const rel = t.path.slice(obj.path.length + 1);
+  const sibs = obj.vmName ? S.vmNodes.filter((n) => !n.isList && n.vmName === obj.vmName && S.trigByPath.has(n.path + '/' + rel))
+    .sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true, sensitivity: 'base' })) : [obj];
+  return { obj, rel, key: obj.vmName ? famKey(obj.vmName, rel) : '', sibs };
+}
+function actCount(t) {
+  if (!t) return 0;
+  const f = objOf(t) ? famOf(t) : null;
+  return (S.actions.get(t.path) || []).length + (f && f.key ? (S.actions.get(f.key) || []).length : 0);
+}
+const actTargets = (kind) => kind === 'fire'
+  ? S.triggers.filter((t) => isRtNode(t) && t.acc)
+  : S.values.filter((v) => isRtNode(v) && v.acc && VAL_TYPES.includes(v.type));
 const ownerOf = (n) => (n.parent && n.parent.path) || S.tree && S.tree.vmName || 'root';
+// the path an action points at, for an event in object obj (own targets are stored by their path inside the object)
+const actPath = (a, obj) => a.own ? (obj ? obj.path + '/' + a.target : '') : a.target;
 function coerceVal(v, x) {
   switch (v.type) {
     case 'number': case 'integer': { const n = Number(x); return isFinite(n) ? n : 0; }
@@ -1440,35 +1491,76 @@ function coerceVal(v, x) {
   }
 }
 function currentActVal(v) { const x = readValue(v); return v.type === 'color' ? hex8(x || 0) : x === undefined ? '' : x; }
+const listOf = (x) => (Array.isArray(x) ? x : String(x == null ? '' : x).split(',')).map((s) => String(s).trim()).filter(Boolean);
+function enumVals(v) { try { return [...(v.acc.values || [])]; } catch (e) { return []; } }
+// a random value: numbers between min and max (whole numbers when both ends are whole, or for integers), a boolean, one of the
+// picked enum values (all when none is picked), one of the listed strings or colors (any opaque color when none is listed)
+function randVal(v, a) {
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  switch (v.type) {
+    case 'number': case 'integer': {
+      let lo = Number(a.min), hi = Number(a.max); if (!isFinite(lo)) lo = 0; if (!isFinite(hi)) hi = lo; if (lo > hi) [lo, hi] = [hi, lo];
+      if (v.type === 'integer' || (Number.isInteger(lo) && Number.isInteger(hi))) { lo = Math.ceil(lo); hi = Math.floor(hi); return hi < lo ? lo : lo + Math.floor(Math.random() * (hi - lo + 1)); }
+      return Math.round((lo + Math.random() * (hi - lo)) * 100) / 100;
+    }
+    case 'boolean': return Math.random() < 0.5;
+    case 'enumType': { const all = enumVals(v), p = listOf(a.pick).filter((x) => all.includes(x)); return pick(p.length ? p : all.length ? all : [readValue(v)]); }
+    case 'color': { const p = listOf(a.pick); return p.length ? coerceVal(v, pick(p)) : (0xFF000000 | Math.floor(Math.random() * 0x1000000)) | 0; }
+    default: { const p = listOf(a.pick); return p.length ? pick(p) : readValue(v); }
+  }
+}
+function doAction(a, obj) {
+  const p = actPath(a, obj);
+  if (a.op === 'fire') {
+    const x = S.trigByPath.get(p); if (!x || !x.acc) return;
+    S.actPending.set(x.path, S.frame);
+    try { x.acc.trigger(); } catch (e) {}
+  } else if (a.op === 'set') {
+    const v = S.valByPath.get(p); if (!v || !v.acc) return;
+    const val = a.rand ? randVal(v, a) : coerceVal(v, a.value);
+    v.userAt = performance.now();
+    try { v.acc.value = val; } catch (e) { return; }
+    logRow({ path: v.path, owner: v.parent && v.parent.path || '', name: v.name + ' = ' + fmtVal(v, val) + (a.rand ? ' (random)' : ''), src: 'action', qa: false, origin: 'runtime', t: (vnow() - S.t0) / 1000, f: S.frame - S.f0 });
+  }
+}
 function runActions(t) {
-  const list = S.actions.get(t.path); if (!list || !list.length) return;
+  const own = S.actions.get(t.path), f = objOf(t) ? famOf(t) : null, fam = f && f.key ? S.actions.get(f.key) : null;
+  if (!(own && own.length) && !(fam && fam.length)) return;
   if (S.actFrame !== S.frame) { S.actFrame = S.frame; S.actRuns = 0; }
   if (++S.actRuns > 40) { if (!S.actWarned) { S.actWarned = true; toast('Actions paused this frame: they keep setting each other off'); } return; }
-  for (const a of list) {
-    if (a.op === 'fire') {
-      const x = S.trigByPath.get(a.target); if (!x || !x.acc) continue;
-      S.actPending.set(x.path, S.frame);
-      try { x.acc.trigger(); } catch (e) {}
-    } else if (a.op === 'set') {
-      const v = S.valByPath.get(a.target); if (!v || !v.acc) continue;
-      const val = coerceVal(v, a.value);
-      v.userAt = performance.now();
-      try { v.acc.value = val; } catch (e) { continue; }
-      logRow({ path: v.path, owner: v.parent && v.parent.path || '', name: v.name + ' = ' + fmtVal(v, val), src: 'action', qa: false, origin: 'runtime', t: (vnow() - S.t0) / 1000, f: S.frame - S.f0 });
-    }
+  const obj = f ? f.obj : null;
+  for (const a of [...(fam || []), ...(own || [])]) {
+    const d = Math.max(0, Number(a.delay) || 0);
+    // delays run on the player's clock: they stretch at 0.5× speed and wait while it is paused; Restart drops them
+    if (d > 0) S.actQueue.push({ due: vnow() + d, gen: S.gen, a, obj });
+    else doAction(a, obj);
   }
+}
+function runActQueue() {
+  const now = vnow(), due = [];
+  S.actQueue = S.actQueue.filter((q) => { if (q.gen !== S.gen) return false; if (q.due <= now) { due.push(q); return false; } return true; });
+  due.sort((p, q) => p.due - q.due).forEach((q) => doAction(q.a, q.obj));
 }
 function markAct(t) {
   if (!t) return;
-  const n = actCount(t.path);
-  if (t.row) t.row.classList.toggle('hasact', n > 0 && isEventTrig(t));
-  if (t.actBtn) {
-    t.actBtn.classList.toggle('on', n > 0);
-    t.actBtn.innerHTML = BOLT + (n ? `<span>${n}</span>` : '');
-    t.actBtn.title = n ? `${n} action${n > 1 ? 's' : ''} run when ${t.path} fires: click to edit` : 'Add an action: when ' + t.path + ' fires, fire a trigger or set a value';
-    t.actBtn.setAttribute('aria-label', t.actBtn.title);
+  const n = actCount(t), on = n > 0 && isEventTrig(t);
+  if (t.row) t.row.classList.toggle('hasact', on);
+  if (t.actBtn) paintActBtn(t.actBtn, t, n);
+  for (const card of S.cardOf.get(t) || []) {
+    const ch = card.chips.find((x) => x._t === t); if (ch) ch.classList.toggle('hasact', on);
+    for (const b of card.actBtns || []) if (b._t === t) paintActBtn(b, t, n);
   }
-  for (const card of S.cardOf.get(t) || []) { const ch = card.chips.find((x) => x._t === t); if (ch) ch.classList.toggle('hasact', n > 0 && isEventTrig(t)); }
+}
+function paintActBtn(b, t, n) {
+  b.classList.toggle('on', n > 0);
+  b.innerHTML = BOLT + (n ? `<span>${n}</span>` : '');
+  b.title = n ? `${n} action${n > 1 ? 's' : ''} run when ${t.path} fires: click to edit` : 'Add an action: when ' + t.path + ' fires, fire a trigger or set a value';
+  b.setAttribute('aria-label', b.title);
+}
+function actButton(t, cls) {
+  const ab = el('button', 'actbtn' + (cls ? ' ' + cls : ''));
+  ab.onclick = (e) => { e.stopPropagation(); openActions(t.path, ab); };
+  return ab;
 }
 function updateActUI() {
   for (const [k, l] of S.actions) if (!l.length) S.actions.delete(k);
@@ -1488,93 +1580,193 @@ function openActions(path, btn) {
   if (ACT.el && ACT.path === path) { closeActions(); return; }
   closeActions();
   ACT.path = path; ACT.btn = btn;
+  const t = S.trigByPath.get(path), f = t && objOf(t) ? famOf(t) : null;
+  ACT.all = !!(f && f.key && (S.actions.get(f.key) || []).length);
   ACT.el = el('div', 'actpop'); ACT.el.setAttribute('role', 'dialog'); ACT.el.setAttribute('aria-label', 'Actions for ' + path);
   document.body.appendChild(ACT.el);
   document.addEventListener('mousedown', actOutside, true);
   renderActions();
-  placeActions();
 }
+// to the right of the data panel, level with the button, so the panel stays visible; below the button when there is no room
 function placeActions() {
   if (!ACT.el) return;
   const b = ACT.btn && ACT.btn.isConnected ? ACT.btn.getBoundingClientRect() : null;
   const w = ACT.el.offsetWidth, h = ACT.el.offsetHeight;
-  let x = b ? b.right - w : (innerWidth - w) / 2, y = b ? b.bottom + 6 : 80;
-  if (b && y + h > innerHeight - 8) y = Math.max(8, b.top - h - 6);
+  const lc = document.querySelector('.layout > .leftcol'), r = lc && lc.getBoundingClientRect();
+  let x, y;
+  if (r && r.width && r.right + 10 + w <= innerWidth - 8) { x = r.right + 10; y = b ? b.top - 14 : r.top; }
+  else { x = b ? b.right - w : (innerWidth - w) / 2; y = b ? b.bottom + 6 : 80; if (b && y + h > innerHeight - 8) y = Math.max(8, b.top - h - 6); }
   ACT.el.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px';
   ACT.el.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
 }
-function targetSelect(kind, a) {
+// targets: for an event in a nested object, the object's own triggers / values first, then everything outside it
+function targetSelect(kind, a, ctx) {
   const sel = el('select');
-  const list = actTargets(kind, ACT.path);
+  const list = actTargets(kind);
+  const obj = ctx.f && ctx.f.obj, pre = obj ? obj.path + '/' : null;
+  const typ = (n) => kind === 'set' ? '  · ' + typeLabel(n.type) : '';
+  const opt = (val, label, parent) => { const o = el('option', null, label); o.value = val; parent.appendChild(o); return o; };
+  const mine = pre ? list.filter((n) => n.path.startsWith(pre)) : [];
+  if (mine.length) {
+    const og = el('optgroup'); og.label = ctx.all ? `Each object's own (${obj.vmName})` : `This object (${obj.path})`;
+    for (const n of mine) opt('own:' + n.path.slice(pre.length), n.path.slice(pre.length) + typ(n), og);
+    sel.appendChild(og);
+  }
   const groups = new Map();
-  for (const n of list) { const g = ownerOf(n); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(n); }
+  for (const n of list) { if (pre && n.path.startsWith(pre)) continue; const g = ownerOf(n); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(n); }
   const mainKey = S.mainNode ? ownerOf((S.mainNode.children || [])[0] || { parent: S.mainNode }) : null;
   const keys = [...groups.keys()].sort((p, q) => (p === mainKey ? -1 : q === mainKey ? 1 : 0));
   for (const g of keys) {
-    const og = el('optgroup'); og.label = g;
-    for (const n of groups.get(g)) { const o = el('option', null, n.path + (kind === 'set' ? '  · ' + typeLabel(n.type) : '')); o.value = n.path; og.appendChild(o); }
+    const og = el('optgroup'); og.label = pre ? 'Outside the object: ' + g : g;
+    for (const n of groups.get(g)) opt('ext:' + n.path, n.path + typ(n), og);
     sel.appendChild(og);
   }
-  if (a.target && !list.some((n) => n.path === a.target)) { const o = el('option', null, a.target + ' (not in this file)'); o.value = a.target; sel.prepend(o); }
-  sel.value = a.target;
+  const cur = (a.own ? 'own:' : 'ext:') + a.target;
+  if (![...sel.options].some((o) => o.value === cur)) { const o = el('option', null, (a.own ? '(own) ' : '') + a.target + ' (not in this file)'); o.value = cur; sel.prepend(o); }
+  sel.value = cur;
   return sel;
 }
 function valueControl(v, a, onChange) {
   let c;
-  if (!v) { c = el('input', 'vctl'); c.type = 'text'; c.value = a.value == null ? '' : String(a.value); c.oninput = () => { a.value = c.value; }; return c; }
+  if (!v) { c = el('input'); c.type = 'text'; c.value = a.value == null ? '' : String(a.value); c.oninput = () => { a.value = c.value; }; return c; }
   if (v.type === 'boolean') {
-    c = el('select', 'vctl'); ['true', 'false'].forEach((x) => { const o = el('option', null, x); o.value = x; c.appendChild(o); });
+    c = el('select'); ['true', 'false'].forEach((x) => { const o = el('option', null, x); o.value = x; c.appendChild(o); });
     c.value = String(a.value === true || a.value === 'true'); c.onchange = () => { a.value = c.value === 'true'; onChange(); };
   } else if (v.type === 'enumType') {
-    c = el('select', 'vctl'); let vals = []; try { vals = v.acc.values || []; } catch (e) {}
+    c = el('select'); const vals = enumVals(v);
     vals.forEach((x) => { const o = el('option', null, x); o.value = x; c.appendChild(o); });
     if (!vals.includes(a.value) && vals.length) a.value = vals[0];
     c.value = a.value; c.onchange = () => { a.value = c.value; onChange(); };
   } else if (v.type === 'number' || v.type === 'integer') {
-    c = el('input', 'vctl'); c.type = 'number'; c.step = 'any'; c.value = a.value;
+    c = el('input'); c.type = 'number'; c.step = 'any'; c.value = a.value;
     c.oninput = () => { if (c.value !== '' && isFinite(Number(c.value))) { a.value = Number(c.value); onChange(); } };
   } else {
-    c = el('input', 'vctl'); c.type = 'text'; c.spellcheck = false; c.value = a.value == null ? '' : String(a.value);
+    c = el('input'); c.type = 'text'; c.spellcheck = false; c.value = a.value == null ? '' : String(a.value);
     if (v.type === 'color') { c.placeholder = 'AARRGGBB'; c.title = 'Color as AARRGGBB'; }
     c.oninput = () => { a.value = c.value; onChange(); };
   }
   c.setAttribute('aria-label', 'Value for ' + v.path);
   return c;
 }
+// the random settings of a set action: a range for numbers, values to pick from for enums, strings and colors
+function randomControl(v, a, onChange) {
+  const box = document.createDocumentFragment();
+  if (!v) { box.appendChild(el('span', 'rnote', 'random')); return box; }
+  if (v.type === 'number' || v.type === 'integer') {
+    const cur = Number(readValue(v)) || 0;
+    if (!isFinite(Number(a.min))) a.min = cur; if (!isFinite(Number(a.max))) a.max = cur + 10;
+    const mk = (k, lbl) => { const i = el('input', 'rng'); i.type = 'number'; i.step = 'any'; i.value = a[k]; i.setAttribute('aria-label', lbl + ' for ' + v.path); i.oninput = () => { if (i.value !== '' && isFinite(Number(i.value))) { a[k] = Number(i.value); onChange(); } }; return i; };
+    box.append(el('span', null, 'from'), mk('min', 'Lowest value'), el('span', null, 'to'), mk('max', 'Highest value'));
+    box.lastChild.title = box.firstChild.title = 'Whole numbers when both ends are whole';
+  } else if (v.type === 'boolean') {
+    box.appendChild(el('span', 'rnote', 'true or false, at random'));
+  } else if (v.type === 'enumType') {
+    const vals = enumVals(v); a.pick = listOf(a.pick).filter((x) => vals.includes(x));
+    for (const x of vals) {
+      const b = el('button', 'pick', x); b.setAttribute('aria-pressed', String(a.pick.includes(x)));
+      b.title = 'Pick from the highlighted values (none highlighted: any value)';
+      b.onclick = () => { a.pick = a.pick.includes(x) ? a.pick.filter((y) => y !== x) : [...a.pick, x]; b.setAttribute('aria-pressed', String(a.pick.includes(x))); onChange(); };
+      box.appendChild(b);
+    }
+  } else {
+    const i = el('input'); i.type = 'text'; i.spellcheck = false; i.value = listOf(a.pick).join(', ');
+    i.placeholder = v.type === 'color' ? 'FFFF0000, FF00FF00… (empty: any color)' : 'one, two, three';
+    i.title = v.type === 'color' ? 'Colors to pick from, AARRGGBB, comma separated; empty picks any opaque color' : 'Values to pick from, comma separated';
+    i.setAttribute('aria-label', 'Random values for ' + v.path);
+    i.oninput = () => { a.pick = listOf(i.value); onChange(); };
+    box.appendChild(i);
+  }
+  return box;
+}
+function actionRow(a, i, list, ctx, changed) {
+  const row = el('div', 'arow ' + a.op);
+  const obj = ctx.f && ctx.f.obj;
+  const verb = el('span', 'verb', a.op === 'fire' ? 'Fire' : 'Set');
+  const sel = targetSelect(a.op, a, ctx); sel.setAttribute('aria-label', (a.op === 'fire' ? 'Trigger to fire' : 'Value to set') + ' (action ' + (i + 1) + ')');
+  const tgt = (a.op === 'fire' ? S.trigByPath : S.valByPath).get(actPath(a, obj));
+  if (!tgt) row.classList.add('missing');
+  sel.onchange = () => {
+    const [k, ...rest] = sel.value.split(':'); a.own = k === 'own'; a.target = rest.join(':');
+    if (a.op === 'set') { const v = S.valByPath.get(actPath(a, obj)); a.value = v ? currentActVal(v) : ''; delete a.min; delete a.max; delete a.pick; }
+    changed(); renderActions();
+  };
+  const rm = el('button', 'rm', '×'); rm.title = 'Remove this action'; rm.setAttribute('aria-label', rm.title);
+  rm.onclick = () => { list.splice(i, 1); changed(); renderActions(); };
+  row.append(verb, sel, rm);
+  const opts = el('div', 'aopts');
+  if (a.op === 'set') {
+    const vb = el('div', 'vbox');
+    const dice = el('button', 'dice'); dice.innerHTML = DICE; dice.setAttribute('aria-pressed', String(!!a.rand));
+    dice.title = a.rand ? 'Random value each time: click for a fixed value' : 'Fixed value: click for a random value each time';
+    dice.setAttribute('aria-label', 'Random value');
+    dice.onclick = () => { a.rand = !a.rand; changed(); renderActions(); };
+    vb.append(dice, a.rand ? randomControl(tgt, a, changed) : valueControl(tgt, a, changed));
+    opts.appendChild(vb);
+  }
+  const dl = el('label', 'dly' + (Number(a.delay) > 0 ? ' on' : ''));
+  const di = el('input'); di.type = 'number'; di.min = '0'; di.step = '50'; di.placeholder = '0'; di.value = Number(a.delay) > 0 ? a.delay : '';
+  di.setAttribute('aria-label', 'Delay in milliseconds (action ' + (i + 1) + ')');
+  dl.title = 'Wait this long after the event before running the action (on the player\'s clock: follows Speed and Pause)';
+  di.oninput = () => { const n = Math.max(0, Math.round(Number(di.value) || 0)); if (n) a.delay = n; else delete a.delay; dl.classList.toggle('on', n > 0); changed(); };
+  dl.append(el('span', null, 'after'), di, el('span', null, 'ms'));
+  opts.appendChild(dl);
+  row.appendChild(opts);
+  return row;
+}
 function renderActions() {
   const box = ACT.el; if (!box) return;
   const path = ACT.path, t = S.trigByPath.get(path);
-  const list = S.actions.get(path) || [];
-  const changed = () => { if (list.length) S.actions.set(path, list); else S.actions.delete(path); updateActUI(); };
+  const f = t && objOf(t) ? famOf(t) : null, canAll = !!(f && f.key && f.sibs.length > 1);
+  if (!canAll) ACT.all = false;
+  const key = ACT.all ? f.key : path;
+  const ctx = { f, all: ACT.all };
+  const list = S.actions.get(key) || [];
+  const changedFor = (k, l) => () => { if (l.length) S.actions.set(k, l); else S.actions.delete(k); updateActUI(); };
   box.innerHTML = '';
   const head = el('div', 'ah');
   const ic = el('span', 'ic'); ic.innerHTML = BOLT;
-  const tt = el('div', 'tt'); tt.append(el('b', null, 'When ' + (t ? t.name : path) + ' fires'), el('span', null, (t && t.owner ? t.owner + ' · ' : '') + 'event'));
+  const sub = f ? (ACT.all ? `${f.rel} in every ${f.obj.vmName} · event` : `${f.obj.path} · event`) : (t && t.owner ? t.owner + ' · ' : '') + 'event';
+  const tt = el('div', 'tt'); tt.append(el('b', null, 'When ' + (ACT.all ? f.rel : t ? t.name : path) + ' fires'), el('span', null, sub));
   const x = el('button', 'x', '×'); x.title = 'Close'; x.setAttribute('aria-label', 'Close'); x.onclick = closeActions;
   head.append(ic, tt, x);
-  box.append(head, el('p', 'hint', 'Runs every time this event fires, from the file or from the Fire button. Kept until you load or close a file or reload the page (Restart keeps it). The .riv is not changed.'));
+  box.append(head, el('p', 'hint', 'Runs every time this event fires, from the file or from the Fire button, right away or after a delay. Kept until you load or close a file or reload the page (Restart keeps it). The .riv is not changed.'));
+  if (canAll) {
+    const sc = el('label', 'scope' + (ACT.all ? ' on' : ''));
+    const cb = el('input'); cb.type = 'checkbox'; cb.checked = ACT.all;
+    const names = f.sibs.map((n) => n.path);
+    sc.append(cb, el('b', null, `Apply to all ${f.sibs.length} ${f.obj.vmName} objects`), el('span', null, names.length > 4 ? names.slice(0, 3).join(', ') + ` +${names.length - 3}` : names.join(', ')));
+    sc.title = `Each object's ${f.rel} runs these actions; "own" targets are that object's own (${names.join(', ')})`;
+    // turning it on moves this event's actions to every object; off moves them back to this one (the others lose them)
+    cb.onchange = () => {
+      const mine = S.actions.get(path) || [], fam = S.actions.get(f.key) || [];
+      if (cb.checked) { S.actions.set(f.key, [...fam, ...mine]); S.actions.delete(path); }
+      else { S.actions.set(path, [...fam, ...mine]); S.actions.delete(f.key); }
+      ACT.all = cb.checked; updateActUI(); renderActions();
+    };
+    box.appendChild(sc);
+  }
   const al = el('div', 'alist');
   if (!list.length) al.appendChild(el('div', 'aempty', 'No actions yet. Add one below.'));
-  list.forEach((a, i) => {
-    const row = el('div', 'arow ' + a.op);
-    const verb = el('span', 'verb', a.op === 'fire' ? 'Fire' : 'Set');
-    const sel = targetSelect(a.op, a); sel.setAttribute('aria-label', (a.op === 'fire' ? 'Trigger to fire' : 'Value to set') + ' (action ' + (i + 1) + ')');
-    const tgt = a.op === 'fire' ? S.trigByPath.get(a.target) : S.valByPath.get(a.target);
-    if (!tgt) row.classList.add('missing');
-    sel.onchange = () => { a.target = sel.value; if (a.op === 'set') { const v = S.valByPath.get(a.target); a.value = v ? currentActVal(v) : ''; } changed(); renderActions(); };
-    const rm = el('button', 'rm', '×'); rm.title = 'Remove this action'; rm.setAttribute('aria-label', rm.title);
-    rm.onclick = () => { list.splice(i, 1); changed(); renderActions(); };
-    row.append(verb, sel);
-    if (a.op === 'set') row.appendChild(valueControl(tgt, a, changed));
-    row.appendChild(rm);
-    al.appendChild(row);
-  });
+  list.forEach((a, i) => al.appendChild(actionRow(a, i, list, ctx, changedFor(key, list))));
   box.appendChild(al);
+  // with "all objects" on, actions this object had on its own before still run: listed under it
+  const extra = ACT.all ? S.actions.get(path) || [] : [];
+  if (extra.length) {
+    const al2 = el('div', 'alist');
+    extra.forEach((a, i) => al2.appendChild(actionRow(a, i, extra, ctx, changedFor(path, extra))));
+    box.append(el('div', 'asub', 'Also, only on ' + f.obj.path), al2);
+  }
   const bar = el('div', 'abar');
   const add = (op, label) => {
-    const b = el('button', 'tog', label); const opts = actTargets(op, path);
+    const b = el('button', 'tog', label); const opts = actTargets(op);
     b.disabled = !opts.length; if (!opts.length) b.title = op === 'fire' ? 'This file has no triggers set from code' : 'This file has no values set from code';
-    b.onclick = () => { const n = opts[0]; list.push(op === 'fire' ? { op, target: n.path } : { op, target: n.path, value: currentActVal(n) }); changed(); renderActions(); placeActions(); };
+    b.onclick = () => {
+      // an event in an object starts on the object's own triggers / values when it has some
+      const pre = f ? f.obj.path + '/' : null, n = (pre && opts.find((o) => o.path.startsWith(pre))) || opts[0];
+      const own = !!(pre && n.path.startsWith(pre)), target = own ? n.path.slice(pre.length) : n.path;
+      list.push(op === 'fire' ? { op, target, own } : { op, target, own, value: currentActVal(n) });
+      changedFor(key, list)(); renderActions();
+    };
     return b;
   };
   const test = el('button', 'tog', 'Fire event'); test.title = 'Fire ' + path + ' now: its actions run too'; test.disabled = !t; test.onclick = () => t && fireTrigger(t);
@@ -1585,12 +1777,26 @@ function renderActions() {
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && ACT.el) { const b = ACT.btn; closeActions(); if (b && b.isConnected) b.focus(); } });
 addEventListener('resize', placeActions);
 
+// JSON: version 2 adds "all" (actions for every object of a view model; "event" is then the path inside the object), "own"
+// (the target is the event's object's own, by its path inside the object), "delay" (ms) and "random" (min/max or pick). Version 1 files still import.
 function exportActions() {
-  const events = [...S.actions].filter(([, l]) => l.length).map(([event, l]) => ({
-    event, actions: l.map((a) => a.op === 'fire' ? { fire: a.target } : { set: a.target, value: a.value }),
-  }));
+  const events = [...S.actions].filter(([, l]) => l.length).map(([k, l]) => {
+    const fam = isFamKey(k) ? famParts(k) : null;
+    return Object.assign(fam ? { all: fam.vm, event: fam.rel } : { event: k }, {
+      actions: l.map((a) => {
+        const o = a.op === 'fire' ? { fire: a.target } : { set: a.target };
+        if (a.own) o.own = true;
+        if (a.op === 'set') {
+          if (a.rand) o.random = Object.assign({}, a.min !== undefined ? { min: Number(a.min) } : null, a.max !== undefined ? { max: Number(a.max) } : null, listOf(a.pick).length ? { pick: listOf(a.pick) } : null);
+          o.value = a.value;
+        }
+        if (Number(a.delay) > 0) o.delay = Number(a.delay);
+        return o;
+      }),
+    });
+  });
   if (!events.length) { toast('No actions to export'); return; }
-  const doc = { type: 'rivinator-actions', version: 1, file: S.fileName, artboard: S.artboard, stateMachine: S.sm, exported: new Date().toISOString(), events };
+  const doc = { type: 'rivinator-actions', version: 2, file: S.fileName, artboard: S.artboard, stateMachine: S.sm, exported: new Date().toISOString(), events };
   saveFile(new Blob([JSON.stringify(doc, null, 2) + '\n'], { type: 'application/json' }), baseName() + '-actions.json');
 }
 async function importActions(file) {
@@ -1604,12 +1810,31 @@ async function importActions(file) {
     if (!e || typeof e.event !== 'string' || !Array.isArray(e.actions)) continue;
     const l = [];
     for (const a of e.actions) {
-      if (a && typeof a.fire === 'string') l.push({ op: 'fire', target: a.fire });
-      else if (a && typeof a.set === 'string' && ['number', 'string', 'boolean'].includes(typeof a.value)) l.push({ op: 'set', target: a.set, value: a.value });
+      if (!a) continue;
+      let x = null;
+      if (typeof a.fire === 'string') x = { op: 'fire', target: a.fire };
+      else if (typeof a.set === 'string' && (a.random || ['number', 'string', 'boolean'].includes(typeof a.value))) {
+        x = { op: 'set', target: a.set, value: a.value === undefined ? '' : a.value };
+        if (a.random && typeof a.random === 'object') {
+          x.rand = true;
+          if (isFinite(Number(a.random.min))) x.min = Number(a.random.min);
+          if (isFinite(Number(a.random.max))) x.max = Number(a.random.max);
+          if (Array.isArray(a.random.pick)) x.pick = listOf(a.random.pick);
+        }
+      }
+      if (!x) continue;
+      if (a.own === true) x.own = true;
+      if (Number(a.delay) > 0) x.delay = Math.round(Number(a.delay));
+      l.push(x);
     }
     if (!l.length) continue;
-    S.actions.set(e.event, l); ev++; acts += l.length;
-    if (!S.trigByPath.has(e.event) || l.some((a) => !(a.op === 'fire' ? S.trigByPath : S.valByPath).has(a.target))) missing++;
+    const key = typeof e.all === 'string' && e.all ? famKey(e.all, e.event) : e.event;
+    S.actions.set(key, l); ev++; acts += l.length;
+    // check the names against this file: for "all", against the first object of that view model that has the event
+    let obj = null, evOk;
+    if (isFamKey(key)) { obj = S.vmNodes.find((n) => !n.isList && n.vmName === e.all && S.trigByPath.has(n.path + '/' + e.event)) || null; evOk = !!obj; }
+    else { const t = S.trigByPath.get(e.event); evOk = !!t; obj = t ? objOf(t) : null; }
+    if (!evOk || l.some((a) => !(a.op === 'fire' ? S.trigByPath : S.valByPath).has(actPath(a, obj)))) missing++;
   }
   updateActUI(); if (ACT.path) renderActions();
   if (!ev) { toast('No actions in that file'); return; }
@@ -1904,7 +2129,7 @@ function triggerRow(t) {
   }
   const fb = el('button', 'firebtn', 'Fire'); fb.title = 'Fire ' + t.path; fb.onclick = () => fireTrigger(t);
   val.append(el('span', 'tc', String(t.count)));
-  if (!rt && !t.qa) { const ab = el('button', 'actbtn'); ab.onclick = (e) => { e.stopPropagation(); openActions(t.path, ab); }; t.actBtn = ab; val.appendChild(ab); } else t.actBtn = null;
+  if (!rt && !t.qa) { t.actBtn = actButton(t); val.appendChild(t.actBtn); } else t.actBtn = null;
   val.appendChild(fb);
   row.append(nm, val);
   t.row = row; markAct(t);
@@ -2508,7 +2733,7 @@ function renderCard(card) {
 function fillCard(card) {
   const c = card.el, body = card.body;
   body.querySelectorAll('.chips').forEach((e) => e.remove()); c.querySelectorAll('.cvals, .csec').forEach((e) => e.remove());
-  card.chips = [];
+  card.chips = []; card.actBtns = [];
   // runtime triggers and values together first, in the main view model's order: triggers, numbers, enums, booleans,
   // strings; then what Rive sets itself (events, then values)
   // a nested object's "index" number is its place in the list, not something to drive: shown as an internal value
@@ -2520,13 +2745,14 @@ function fillCard(card) {
   card.trigs.forEach(({ t, rel }) => {
     const chips = t.origin === 'runtime' ? chipsRt : chipsEv;
     const rt = t.origin === 'runtime';
-    const ch = el('button', 'chip' + (t.qa ? ' qa' : '') + (rt ? ' rt' : ''));
+    const ev = isEventTrig(t);
+    const ch = el('button', 'chip' + (t.qa ? ' qa' : '') + (rt ? ' rt' : '') + (ev ? ' ev' : ''));
     ch.title = (rt ? 'Fire ' : 'Fire (an event the file fires itself) ') + t.path;
-    const abi = el('span', 'ab'); abi.innerHTML = BOLT;
-    ch.append(abi, el('span', 'tn', rel), el('span', 'n', String(t.count)));
+    ch.append(el('span', 'tn', rel), el('span', 'n', String(t.count)));
     ch.onclick = () => fireTrigger(t);
     ch._t = t; card.chips.push(ch); chips.appendChild(ch);
-    if (!rt) ch.classList.toggle('hasact', actCount(t.path) > 0);
+    // events get an action button joined to the chip, like the one in the data panel
+    if (ev) { const ab = actButton(t, 'mini'); ab._t = t; card.actBtns.push(ab); chips.appendChild(ab); const n = actCount(t); paintActBtn(ab, t, n); ch.classList.toggle('hasact', n > 0); }
   });
   const dlRt = el('dl', 'cvals'), dlIn = el('dl', 'cvals');
   rtFirst(card.vals, (x) => x.v).forEach((x) => {

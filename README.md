@@ -16,8 +16,11 @@ Files never leave your browser: nothing is uploaded anywhere.
   - Nested view models start collapsed; the main one is open.
   - Every value is editable and every trigger can be fired.
   - Press **Space** to fire `activate` (unless you're typing in a field).
-- **Actions:** stand in for the game's code. Every event (a trigger the file fires) has a lightning button in the Data panel. Use it to add actions that run each time the event fires: **fire** a trigger that's set from code, or **set** a value that's set from code (any view model).
-  - An event with actions shows the button in violet with the number of actions, a violet bar on its row, and a bolt on its chip in Nested objects.
+- **Actions:** stand in for the game's code. Every event (a trigger the file fires) has a lightning button, both in the Data panel and on its chip in Nested objects. The button opens a popup to the right of the Data panel. Use it to add actions that run each time the event fires: **fire** a trigger that's set from code, or **set** a value that's set from code (any view model).
+  - **Delay:** each action can wait a number of ms before it runs. The wait follows Speed and Pause, and Restart drops waits still pending.
+  - **Random values (dice button):** a set action can pick a new value each time. Numbers take a range (whole numbers when both ends are whole). Booleans pick true or false. Enums pick from the values you highlight, or from any value if none are highlighted. Strings and colors pick from a comma-separated list; an empty color list picks any color.
+  - **Nested objects:** for an event inside an object such as `Cup_2/user_click`, the target list shows the object's own triggers and values first, then everything outside the object. **Apply to all N objects** gives the actions to every object of that view model, and each object uses its own targets. For example, every `Cup_n/user_click` fires that cup's `cup_reveal`.
+  - An event with actions shows the button in violet with the number of actions and a violet bar on its row.
   - When actions run, the trigger log shows them tagged `action`.
   - Actions apply to this page only and never change the `.riv`. **Restart** keeps them; loading or closing a file, or reloading the page, clears them.
   - **Export** in the top bar saves them as JSON. **Import** loads that file back, for the same file or one with the same names.
