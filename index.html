@@ -642,10 +642,12 @@ html.winter .bar { padding-top: 20px; }
 .actpop .ablk .bico { width: 26px; height: 24px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; color: var(--muted); }
 .actpop .ablk .bico svg { width: 14px; height: 14px; }
 .actpop .ablk .bico:hover { border-color: var(--act); color: var(--act); }
+.actpop .ablk .badd { color: var(--act); border-color: color-mix(in srgb, var(--act) 55%, var(--line)); }
+.actpop .ablk .badd:disabled { color: var(--muted); border-color: var(--line); opacity: .6; }
 .actpop .ablk .bico[aria-pressed="true"] { color: var(--act); border-color: var(--act); background: color-mix(in srgb, var(--act) 14%, var(--panel)); }
 .actpop .ablk .bh .rm { width: 24px; height: 24px; border: 0; background: none; color: var(--muted); border-radius: 6px; font-size: 15px; line-height: 1; }
 .actpop .ablk .bh .rm:hover { background: var(--err-soft); color: var(--err); }
-.actpop .addact { height: 30px; border: 1px dashed color-mix(in srgb, var(--act) 55%, var(--line)); background: none; border-radius: 8px; color: var(--act); font: 600 12px var(--sans); }
+.actpop .addact { height: 34px; border: 1px dashed color-mix(in srgb, var(--act) 55%, var(--line)); background: none; border-radius: 8px; color: var(--act); font: 600 12px var(--sans); }
 .actpop .addact:hover:not(:disabled) { background: color-mix(in srgb, var(--act) 10%, transparent); border-style: solid; }
 .actpop .addact:disabled { color: var(--muted); border-color: var(--line); }
 .actpop .aempty { padding: 6px; }
@@ -1497,6 +1499,8 @@ function famOf(t) {
 }
 const newBlock = () => ({ loop: 0, acts: [] });
 const LOOP_IC = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.2A4.6 4.6 0 0 1 11.6 5l1.2 1.2"/><path d="M12.8 3v3.2H9.6"/><path d="M13 8.8A4.6 4.6 0 0 1 4.4 11l-1.2-1.2"/><path d="M3.2 13V9.8h3.2"/></svg>';
+const PLUS_IC = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>';
+const DUP_IC = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="5.2" y="5.2" width="8.3" height="8.3" rx="1.6"/><path d="M10.8 5.2V3.9a1.4 1.4 0 0 0-1.4-1.4H3.9a1.4 1.4 0 0 0-1.4 1.4v5.5a1.4 1.4 0 0 0 1.4 1.4h1.3"/></svg>';
 const DOWN_IC = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v10.5M3.8 8.8 8 13l4.2-4.2"/></svg>';
 const nActs = (bl) => (bl || []).reduce((n, b) => n + b.acts.length, 0);
 function actCount(t) {
@@ -1639,14 +1643,14 @@ function openActions(path, btn) {
   document.addEventListener('mousedown', actOutside, true);
   renderActions();
 }
-// to the right of the data panel, level with the button, so the panel stays visible; below the button when there is no room
+// to the right of the data panel, centered on the button's height, so the panel stays visible; below the button when there is no room
 function placeActions() {
   if (!ACT.el) return;
   const b = ACT.btn && ACT.btn.isConnected ? ACT.btn.getBoundingClientRect() : null;
   const w = ACT.el.offsetWidth, h = ACT.el.offsetHeight;
   const lc = document.querySelector('.layout > .leftcol'), r = lc && lc.getBoundingClientRect();
   let x, y;
-  if (r && r.width && r.right + 10 + w <= innerWidth - 8) { x = r.right + 10; y = b ? b.top - 14 : r.top; }
+  if (r && r.width && r.right + 10 + w <= innerWidth - 8) { x = r.right + 10; y = b ? b.top + b.height / 2 - h / 2 : r.top; }
   else { x = b ? b.right - w : (innerWidth - w) / 2; y = b ? b.bottom + 6 : 80; if (b && y + h > innerHeight - 8) y = Math.max(8, b.top - h - 6); }
   ACT.el.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px';
   ACT.el.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
@@ -1829,13 +1833,12 @@ function renderActions() {
   const extra = ACT.all ? S.actions.get(path) : null;
   if (nActs(extra)) box.append(el('div', 'asub', 'Also, only on ' + f.obj.path), blocksView(path, extra, ctx, pre));
   const bar = el('div', 'abar');
-  const addB = el('button', 'tog', '+ Add block'); addB.title = 'Add a block below: the block above it switches to Continue, so the fire after it runs this one';
-  addB.onclick = () => { blocks.push(newBlock()); fixBlocks(blocks); updateActUI(); renderActions(); };
   const reset = el('button', 'tog', 'Start over'); reset.title = 'The next fire runs block 1 again (Restart does this too)';
   reset.onclick = () => { S.actSeq.delete(seqKey(key, path)); markSeq(); };
   reset.hidden = blocks.length < 2;
+  if (reset.hidden && !t) bar.hidden = true;
   const test = el('button', 'tog', 'Fire event'); test.title = 'Fire ' + path + ' now: its actions run too'; test.disabled = !t; test.onclick = () => t && fireTrigger(t);
-  bar.append(addB, reset, el('div', 'spacer'), test);
+  bar.append(reset, el('div', 'spacer'), test);
   box.appendChild(bar);
   markSeq();
   placeActions();
@@ -1847,7 +1850,12 @@ function blocksView(k, blocks, ctx, pre) {
   blocks.forEach((blk, bi) => {
     const bx = el('div', 'ablk' + (blocks.length > 1 ? ' multi' : ''));
     const bh = el('div', 'bh');
-    bh.append(el('span', 'bn', blocks.length > 1 ? 'Block ' + (bi + 1) : 'Every fire'), el('span', 'bst'));
+    const can = actTargets('fire', pre).length + actTargets('set', pre).length > 0;
+    const add = el('button', 'bico badd'); add.innerHTML = PLUS_IC; add.disabled = !can;
+    add.title = can ? 'Add an action: fire a trigger or set a value when this block runs' : (allTargets('fire').length + allTargets('set').length ? 'Nothing matches the filters above' : 'This file has nothing to fire or set');
+    add.setAttribute('aria-label', 'Add an action to ' + (blocks.length > 1 ? 'block ' + (bi + 1) : 'the block'));
+    add.onclick = () => { const a = newAction(pre); if (a) { blk.acts.push(a); updateActUI(); renderActions(); } };
+    bh.append(add, el('span', 'bn', blocks.length > 1 ? 'Block ' + (bi + 1) : 'Every fire'), el('span', 'bst'));
     const md = el('div', 'bmode');
     // [times] [loop] [continue ↓]: the number is how many fires the block loops for (0: forever); it only counts in loop mode
     const ni = el('input', 'lpn'); ni.type = 'number'; ni.min = '0'; ni.step = '1'; ni.value = String(Math.max(0, Math.round(Number(blk.loop) || 0)));
@@ -1862,6 +1870,9 @@ function blocksView(k, blocks, ctx, pre) {
     lp.onclick = () => { blk.cont = false; renderActions(); }; ct.onclick = () => { blk.cont = true; renderActions(); };
     md.append(ni, lp, ct);
     bh.appendChild(md);
+    const dup = el('button', 'bico'); dup.innerHTML = DUP_IC; dup.title = 'Duplicate this block (the copy goes right below it)'; dup.setAttribute('aria-label', 'Duplicate block ' + (bi + 1));
+    dup.onclick = () => { blocks.splice(bi + 1, 0, JSON.parse(JSON.stringify(blk))); fixBlocks(blocks); updateActUI(); renderActions(); };
+    bh.appendChild(dup);
     if (blocks.length > 1) {
       const rm = el('button', 'rm', '×'); rm.title = 'Remove block ' + (bi + 1); rm.setAttribute('aria-label', rm.title);
       rm.onclick = () => { blocks.splice(bi, 1); S.actSeq.delete(seqKey(k, ACT.path)); updateActUI(); renderActions(); };
@@ -1869,16 +1880,14 @@ function blocksView(k, blocks, ctx, pre) {
     }
     bx.appendChild(bh);
     const al = el('div', 'alist');
-    if (!blk.acts.length) al.appendChild(el('div', 'aempty', blocks.length > 1 ? 'Empty: this fire does nothing.' : 'No actions yet.'));
+    if (!blk.acts.length) al.appendChild(el('div', 'aempty', blocks.length > 1 ? 'Empty: this fire does nothing. Add an action with +' : 'No actions yet. Add one with +'));
     blk.acts.forEach((a, i) => al.appendChild(actionRow(a, i, blk.acts, ctx, changed)));
     bx.appendChild(al);
-    const add = el('button', 'addact', '+ Add action');
-    const can = actTargets('fire', pre).length + actTargets('set', pre).length > 0;
-    add.disabled = !can; add.title = can ? 'Fire a trigger or set a value when this block runs' : (allTargets('fire').length + allTargets('set').length ? 'Nothing matches the filters above' : 'This file has nothing to fire or set');
-    add.onclick = () => { const a = newAction(pre); if (a) { blk.acts.push(a); updateActUI(); renderActions(); } };
-    bx.appendChild(add);
     wrap.appendChild(bx);
   });
+  const addB = el('button', 'addact', '+ Add block'); addB.title = 'Add a block below: the block above it switches to continue, so the fire after it runs this one';
+  addB.onclick = () => { blocks.push(newBlock()); fixBlocks(blocks); updateActUI(); renderActions(); };
+  wrap.appendChild(addB);
   return wrap;
 }
 // mark the block the next fire of this event runs, with its loop count
