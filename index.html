@@ -627,6 +627,18 @@ html.winter .bar { padding-top: 20px; }
 .actpop .scope input { margin: 0; accent-color: var(--act); }
 .actpop .scope.on { border-color: var(--act); background: color-mix(in srgb, var(--act) 8%, transparent); }
 .actpop .scope span { color: var(--muted); font-size: 11px; margin-left: auto; text-align: right; }
+.actpop .afilt, .actpop .amode { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 11.5px; color: var(--muted); }
+.actpop .afilt > span, .actpop .amode > span { margin-right: 2px; }
+.actpop .alist.seq .arow { grid-template-columns: 20px 34px minmax(0, 1fr) 26px; }
+.actpop .alist.seq .arow .aopts { grid-column: 3 / -1; }
+.actpop .stepn { font: 600 11px var(--mono); color: var(--muted); text-align: center; }
+.actpop .arow.next { border-color: var(--act); box-shadow: 0 0 0 1px var(--act) inset; }
+.actpop .arow.next .stepn { color: var(--act); }
+.actpop .seqst { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
+.actpop .seqst .stt { color: var(--act); font-weight: 600; }
+.actpop .seqst .spacer { flex: 1; }
+.actpop .seqst .once { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.actpop .seqst .once input { margin: 0; accent-color: var(--act); }
 .actpop .asub { font: 600 10.5px var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 2px 0 -2px; }
 .actpop .arow .verb { font: 600 10px var(--sans); text-transform: uppercase; letter-spacing: .05em; text-align: center; border-radius: 4px; padding: 3px 0; }
 .actpop .arow.fire .verb { color: var(--t-trig); background: color-mix(in srgb, var(--t-trig) 14%, transparent); }
@@ -728,12 +740,12 @@ html.winter .bar { padding-top: 20px; }
           <h2>Nested objects</h2><span class="count" id="nestCount"></span>
           <div class="spacer"></div>
           <div class="seg" role="group" aria-label="View">
-            <button class="tog icon" id="nList" aria-pressed="true" title="List" aria-label="List view"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="3" height="3" rx=".6"/><rect x="2" y="9.5" width="3" height="3" rx=".6"/><rect x="6.5" y="3.8" width="7.5" height="1.4" rx=".7"/><rect x="6.5" y="10.3" width="7.5" height="1.4" rx=".7"/></svg></button>
-            <button class="tog icon" id="nGrid" aria-pressed="false" title="Grid" aria-label="Grid view"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx=".8"/><rect x="9" y="2" width="5" height="5" rx=".8"/><rect x="2" y="9" width="5" height="5" rx=".8"/><rect x="9" y="9" width="5" height="5" rx=".8"/></svg></button>
+            <button class="tog icon" id="nList" aria-pressed="false" title="List" aria-label="List view"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="3" height="3" rx=".6"/><rect x="2" y="9.5" width="3" height="3" rx=".6"/><rect x="6.5" y="3.8" width="7.5" height="1.4" rx=".7"/><rect x="6.5" y="10.3" width="7.5" height="1.4" rx=".7"/></svg></button>
+            <button class="tog icon" id="nGrid" aria-pressed="true" title="Grid" aria-label="Grid view"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx=".8"/><rect x="9" y="2" width="5" height="5" rx=".8"/><rect x="2" y="9" width="5" height="5" rx=".8"/><rect x="9" y="9" width="5" height="5" rx=".8"/></svg></button>
           </div>
           <button class="tog" id="tgVals" aria-pressed="true" title="Show values on the cards">Values</button>
         </div>
-        <div class="cards list" id="cards"><div class="hint" id="cardsEmpty">Each nested view model whose view model is bound to an artboard in the file (a component placed in this artboard, like a cup or a prize) gets a card here: that artboard as a live thumbnail, its triggers to fire, its values. A card flashes when a trigger inside it fires.</div></div>
+        <div class="cards grid" id="cards"><div class="hint" id="cardsEmpty">Each nested view model whose view model is bound to an artboard in the file (a component placed in this artboard, like a cup or a prize) gets a card here: that artboard as a live thumbnail, its triggers to fire, its values. A card flashes when a trigger inside it fires.</div></div>
       </section>
       <div class="split h" id="splitMid" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Resize nested objects and the trigger log" title="Drag to resize · double-click to reset"></div>
       <div class="logrow" id="logRow">
@@ -760,8 +772,8 @@ html.winter .bar { padding-top: 20px; }
             <button class="tog icon" id="aGrid" aria-pressed="false" title="Grid" aria-label="Grid view"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx=".8"/><rect x="9" y="2" width="5" height="5" rx=".8"/><rect x="2" y="9" width="5" height="5" rx=".8"/><rect x="9" y="9" width="5" height="5" rx=".8"/></svg></button>
           </div>
           <div class="seg" role="group" aria-label="Sort by">
-            <button class="tog" id="aSortName" aria-pressed="true" title="Sort by name">Name</button>
-            <button class="tog" id="aSortSize" aria-pressed="false" title="Sort by size, largest first">Size</button>
+            <button class="tog" id="aSortName" aria-pressed="false" title="Sort by name">Name</button>
+            <button class="tog" id="aSortSize" aria-pressed="true" title="Sort by size, largest first">Size</button>
             <button class="tog" id="aSortType" aria-pressed="false" title="Sort by type: images, fonts, sounds, then by format">Type</button>
           </div>
         </div>
@@ -866,7 +878,7 @@ const S = {
   root: null, tree: null, triggers: [], values: [], vmNodes: [], subs: [], pinned: null, vmRows: new Map(),
   hostPending: new Map(), collapsed: new Set(), logN: 0, logEntries: [], shots: [],
   thumbFile: null, thumbNative: null, abByVm: null, cards: [], cardOf: new Map(),
-  actions: new Map(), actPending: new Map(), trigByPath: new Map(), valByPath: new Map(), actQueue: [],
+  actions: new Map(), actOpts: new Map(), actSeq: new Map(), actPending: new Map(), trigByPath: new Map(), valByPath: new Map(), actQueue: [],
 };
 (function tick(t) { S.frame++; if (S.actQueue.length) runActQueue(); if (t !== undefined) perfTick(t); window.__realRAF(tick); })();
 
@@ -1115,7 +1127,7 @@ function loadBuffer(buf, name) {
   try { const b = parseRivBinds(buf); S.binds = b.complete ? b : null; S.sizes = { groups: b.sizes, total: b.total }; S.textRunsAll = b.textRuns; } catch (e) { S.binds = null; }
   renderFileSize();
   S.artboard = null; S.sm = null; S.inst = null; S.collapsed.clear(); S.seenVm = new Set();
-  S.actions = new Map(); closeActions(); updateActUI();
+  S.actions = new Map(); S.actOpts = new Map(); S.actSeq = new Map(); closeActions(); updateActUI();
   $('fname').textContent = S.fileName; $('fname').title = S.fileName;
   clearLog();
   return boot();
@@ -1476,9 +1488,15 @@ function actCount(t) {
   const f = objOf(t) ? famOf(t) : null;
   return (S.actions.get(t.path) || []).length + (f && f.key ? (S.actions.get(f.key) || []).length : 0);
 }
-const actTargets = (kind) => kind === 'fire'
-  ? S.triggers.filter((t) => isRtNode(t) && t.acc)
-  : S.values.filter((v) => isRtNode(v) && v.acc && VAL_TYPES.includes(v.type));
+// the popup's filters (kept between visits): set from code (runtime), inside nested objects, set by the file itself (not runtime)
+const ACT_F_KEY = 'rivinator.actFilter';
+const ACTF = (() => { const d = { rt: true, nested: true, file: false }; try { return Object.assign(d, JSON.parse(localStorage.getItem(ACT_F_KEY) || '{}')); } catch (e) { return d; } })();
+const allTargets = (kind) => kind === 'fire'
+  ? S.triggers.filter((t) => t.acc && t.path !== ACT.path)
+  : S.values.filter((v) => v.acc && VAL_TYPES.includes(v.type));
+// pre: the event's own object ("Cup_2/"): its targets ignore the nested filter
+const passFilter = (n, pre) => (isRtNode(n) ? ACTF.rt : ACTF.file) && (!!(pre && n.path.startsWith(pre)) || ACTF.nested || !objOf(n));
+const actTargets = (kind, pre) => allTargets(kind).filter((n) => passFilter(n, pre));
 const ownerOf = (n) => (n.parent && n.parent.path) || S.tree && S.tree.vmName || 'root';
 // the path an action points at, for an event in object obj (own targets are stored by their path inside the object)
 const actPath = (a, obj) => a.own ? (obj ? obj.path + '/' + a.target : '') : a.target;
@@ -1523,18 +1541,33 @@ function doAction(a, obj) {
     logRow({ path: v.path, owner: v.parent && v.parent.path || '', name: v.name + ' = ' + fmtVal(v, val) + (a.rand ? ' (random)' : ''), src: 'action', qa: false, origin: 'runtime', t: (vnow() - S.t0) / 1000, f: S.frame - S.f0 });
   }
 }
+// "One per fire, in order": each event keeps its place in the list (per object for "all objects"); Restart starts it over
+const seqKey = (k, p) => k + '\n@' + p;
+const seqPos = (k, p) => { const x = S.actSeq.get(seqKey(k, p)); return x && x.gen === S.gen ? x.i : 0; };
 function runActions(t) {
-  const own = S.actions.get(t.path), f = objOf(t) ? famOf(t) : null, fam = f && f.key ? S.actions.get(f.key) : null;
-  if (!(own && own.length) && !(fam && fam.length)) return;
+  const f = objOf(t) ? famOf(t) : null, lists = [];
+  if (f && f.key) { const l = S.actions.get(f.key); if (l && l.length) lists.push([f.key, l]); }
+  const own = S.actions.get(t.path); if (own && own.length) lists.push([t.path, own]);
+  if (!lists.length) return;
   if (S.actFrame !== S.frame) { S.actFrame = S.frame; S.actRuns = 0; }
   if (++S.actRuns > 40) { if (!S.actWarned) { S.actWarned = true; toast('Actions paused this frame: they keep setting each other off'); } return; }
   const obj = f ? f.obj : null;
-  for (const a of [...(fam || []), ...(own || [])]) {
-    const d = Math.max(0, Number(a.delay) || 0);
-    // delays run on the player's clock: they stretch at 0.5× speed and wait while it is paused; Restart drops them
-    if (d > 0) S.actQueue.push({ due: vnow() + d, gen: S.gen, a, obj });
-    else doAction(a, obj);
+  for (const [k, l] of lists) {
+    let run = l;
+    const o = S.actOpts.get(k);
+    if (o && o.seq) {
+      let i = seqPos(k, t.path);
+      if (i >= l.length) { if (o.once) continue; i = 0; }
+      run = [l[i]]; S.actSeq.set(seqKey(k, t.path), { gen: S.gen, i: i + 1 });
+    }
+    for (const a of run) {
+      const d = Math.max(0, Number(a.delay) || 0);
+      // delays run on the player's clock: they stretch at 0.5× speed and wait while it is paused; Restart drops them
+      if (d > 0) S.actQueue.push({ due: vnow() + d, gen: S.gen, a, obj });
+      else doAction(a, obj);
+    }
   }
+  if (ACT.el && ACT.path === t.path) markSeq();
 }
 function runActQueue() {
   const now = vnow(), due = [];
@@ -1602,9 +1635,12 @@ function placeActions() {
 // targets: for an event in a nested object, the object's own triggers / values first, then everything outside it
 function targetSelect(kind, a, ctx) {
   const sel = el('select');
-  const list = actTargets(kind);
   const obj = ctx.f && ctx.f.obj, pre = obj ? obj.path + '/' : null;
-  const typ = (n) => kind === 'set' ? '  · ' + typeLabel(n.type) : '';
+  let list = actTargets(kind, pre);
+  // the chosen target stays in the list even when the filters hide its kind
+  const cur = (kind === 'fire' ? S.trigByPath : S.valByPath).get(actPath(a, obj));
+  if (cur && !list.includes(cur)) list = [...list, cur];
+  const typ = (n) => (kind === 'set' ? '  · ' + typeLabel(n.type) : '') + (isRtNode(n) ? '' : '  · set by the file');
   const opt = (val, label, parent) => { const o = el('option', null, label); o.value = val; parent.appendChild(o); return o; };
   const mine = pre ? list.filter((n) => n.path.startsWith(pre)) : [];
   if (mine.length) {
@@ -1621,9 +1657,9 @@ function targetSelect(kind, a, ctx) {
     for (const n of groups.get(g)) opt('ext:' + n.path, n.path + typ(n), og);
     sel.appendChild(og);
   }
-  const cur = (a.own ? 'own:' : 'ext:') + a.target;
-  if (![...sel.options].some((o) => o.value === cur)) { const o = el('option', null, (a.own ? '(own) ' : '') + a.target + ' (not in this file)'); o.value = cur; sel.prepend(o); }
-  sel.value = cur;
+  const cv = (a.own ? 'own:' : 'ext:') + a.target;
+  if (![...sel.options].some((o) => o.value === cv)) { const o = el('option', null, (a.own ? '(own) ' : '') + a.target + ' (not in this file)'); o.value = cv; sel.prepend(o); }
+  sel.value = cv;
   return sel;
 }
 function valueControl(v, a, onChange) {
@@ -1678,8 +1714,9 @@ function randomControl(v, a, onChange) {
   }
   return box;
 }
-function actionRow(a, i, list, ctx, changed) {
+function actionRow(a, i, list, ctx, changed, seq) {
   const row = el('div', 'arow ' + a.op);
+  if (seq) { const n = el('span', 'stepn', String(i + 1)); n.title = 'Runs on fire ' + (i + 1) + (list.length > 1 ? ', ' + (i + 1 + list.length) + ', …' : ''); row.appendChild(n); }
   const obj = ctx.f && ctx.f.obj;
   const verb = el('span', 'verb', a.op === 'fire' ? 'Fire' : 'Set');
   const sel = targetSelect(a.op, a, ctx); sel.setAttribute('aria-label', (a.op === 'fire' ? 'Trigger to fire' : 'Value to set') + ' (action ' + (i + 1) + ')');
@@ -1729,7 +1766,7 @@ function renderActions() {
   const tt = el('div', 'tt'); tt.append(el('b', null, 'When ' + (ACT.all ? f.rel : t ? t.name : path) + ' fires'), el('span', null, sub));
   const x = el('button', 'x', '×'); x.title = 'Close'; x.setAttribute('aria-label', 'Close'); x.onclick = closeActions;
   head.append(ic, tt, x);
-  box.append(head, el('p', 'hint', 'Runs every time this event fires, from the file or from the Fire button, right away or after a delay. Kept until you load or close a file or reload the page (Restart keeps it). The .riv is not changed.'));
+  box.append(head, el('p', 'hint', 'Runs every time this event fires, from the file or from the Fire button, right away or after a delay (or one action per fire, in order). Kept until you load or close a file or reload the page (Restart keeps it). The .riv is not changed.'));
   if (canAll) {
     const sc = el('label', 'scope' + (ACT.all ? ' on' : ''));
     const cb = el('input'); cb.type = 'checkbox'; cb.checked = ACT.all;
@@ -1739,30 +1776,38 @@ function renderActions() {
     // turning it on moves this event's actions to every object; off moves them back to this one (the others lose them)
     cb.onchange = () => {
       const mine = S.actions.get(path) || [], fam = S.actions.get(f.key) || [];
-      if (cb.checked) { S.actions.set(f.key, [...fam, ...mine]); S.actions.delete(path); }
-      else { S.actions.set(path, [...fam, ...mine]); S.actions.delete(f.key); }
+      const [to, from] = cb.checked ? [f.key, path] : [path, f.key];
+      S.actions.set(to, cb.checked ? [...fam, ...mine] : [...fam, ...mine]); S.actions.delete(from);
+      // the run mode moves with the actions
+      if (!S.actOpts.has(to) && S.actOpts.has(from)) S.actOpts.set(to, S.actOpts.get(from));
+      S.actOpts.delete(from);
       ACT.all = cb.checked; updateActUI(); renderActions();
     };
     box.appendChild(sc);
   }
-  const al = el('div', 'alist');
-  if (!list.length) al.appendChild(el('div', 'aempty', 'No actions yet. Add one below.'));
-  list.forEach((a, i) => al.appendChild(actionRow(a, i, list, ctx, changedFor(key, list))));
-  box.appendChild(al);
+  // filters for the target lists
+  const pre = f ? f.obj.path + '/' : null;
+  const fl = el('div', 'afilt'); fl.appendChild(el('span', null, 'Show'));
+  [['rt', 'Runtime', 'Triggers and values set from code'],
+   ['nested', 'Nested objects', f ? 'Triggers and values inside other nested objects (this object\'s own always show)' : 'Triggers and values inside nested objects'],
+   ['file', 'Not runtime', 'Triggers and values the file sets itself (events, bound values). The file may overwrite what an action sets']].forEach(([k, lbl, tip]) => {
+    const b = el('button', 'pick', lbl); b.setAttribute('aria-pressed', String(!!ACTF[k])); b.title = tip;
+    b.onclick = () => { ACTF[k] = !ACTF[k]; try { localStorage.setItem(ACT_F_KEY, JSON.stringify(ACTF)); } catch (e) {} renderActions(); };
+    fl.appendChild(b);
+  });
+  box.appendChild(fl);
+  box.appendChild(listBlock(key, list, ctx));
   // with "all objects" on, actions this object had on its own before still run: listed under it
   const extra = ACT.all ? S.actions.get(path) || [] : [];
-  if (extra.length) {
-    const al2 = el('div', 'alist');
-    extra.forEach((a, i) => al2.appendChild(actionRow(a, i, extra, ctx, changedFor(path, extra))));
-    box.append(el('div', 'asub', 'Also, only on ' + f.obj.path), al2);
-  }
+  if (extra.length) box.append(el('div', 'asub', 'Also, only on ' + f.obj.path), listBlock(path, extra, ctx));
   const bar = el('div', 'abar');
   const add = (op, label) => {
-    const b = el('button', 'tog', label); const opts = actTargets(op);
-    b.disabled = !opts.length; if (!opts.length) b.title = op === 'fire' ? 'This file has no triggers set from code' : 'This file has no values set from code';
+    const b = el('button', 'tog', label); const opts = actTargets(op, pre);
+    b.disabled = !opts.length;
+    if (!opts.length) b.title = allTargets(op).length ? 'Nothing matches the filters above' : op === 'fire' ? 'This file has no triggers to fire' : 'This file has no values to set';
     b.onclick = () => {
       // an event in an object starts on the object's own triggers / values when it has some
-      const pre = f ? f.obj.path + '/' : null, n = (pre && opts.find((o) => o.path.startsWith(pre))) || opts[0];
+      const n = (pre && opts.find((o) => o.path.startsWith(pre))) || opts[0];
       const own = !!(pre && n.path.startsWith(pre)), target = own ? n.path.slice(pre.length) : n.path;
       list.push(op === 'fire' ? { op, target, own } : { op, target, own, value: currentActVal(n) });
       changedFor(key, list)(); renderActions();
@@ -1772,17 +1817,64 @@ function renderActions() {
   const test = el('button', 'tog', 'Fire event'); test.title = 'Fire ' + path + ' now: its actions run too'; test.disabled = !t; test.onclick = () => t && fireTrigger(t);
   bar.append(add('fire', '+ Fire a trigger'), add('set', '+ Set a value'), el('div', 'spacer'), test);
   box.appendChild(bar);
+  markSeq();
   placeActions();
+}
+// an action list with its run mode: all of them on every fire, or one per fire in order (1st fire: #1, 2nd fire: #2…)
+function listBlock(k, list, ctx) {
+  const frag = document.createDocumentFragment();
+  const o = S.actOpts.get(k) || {};
+  const changed = () => { if (list.length) S.actions.set(k, list); else S.actions.delete(k); updateActUI(); };
+  if (list.length > 1 || o.seq) {
+    const md = el('div', 'amode');
+    const b1 = el('button', 'pick', 'All, every fire'), b2 = el('button', 'pick', 'One per fire, in order');
+    b1.setAttribute('aria-pressed', String(!o.seq)); b2.setAttribute('aria-pressed', String(!!o.seq));
+    b1.title = 'Every time the event fires, run all of these actions';
+    b2.title = 'The 1st fire runs action 1, the 2nd fire action 2, and so on';
+    const set = (seq) => { const n = Object.assign({}, S.actOpts.get(k), { seq }); if (seq) S.actOpts.set(k, n); else S.actOpts.delete(k); renderActions(); };
+    b1.onclick = () => set(false); b2.onclick = () => set(true);
+    md.append(el('span', null, 'Run'), b1, b2);
+    frag.appendChild(md);
+  }
+  const al = el('div', 'alist' + (o.seq ? ' seq' : '')); al.dataset.k = k;
+  if (!list.length) al.appendChild(el('div', 'aempty', 'No actions yet. Add one below.'));
+  list.forEach((a, i) => al.appendChild(actionRow(a, i, list, ctx, changed, !!o.seq)));
+  frag.appendChild(al);
+  if (o.seq && list.length) {
+    const st = el('div', 'seqst'); st.dataset.k = k;
+    const once = el('label', 'once'), cb = el('input'); cb.type = 'checkbox'; cb.checked = !!o.once;
+    cb.onchange = () => { S.actOpts.set(k, Object.assign({}, S.actOpts.get(k), { once: cb.checked })); markSeq(); };
+    once.append(cb, document.createTextNode('Stop after the last'));
+    once.title = 'Off: after the last action, the next fire starts again from action 1';
+    const rs = el('button', 'tog', 'Reset'); rs.title = 'Start again from action 1 (Restart does this too)';
+    rs.onclick = () => { S.actSeq.delete(seqKey(k, ACT.path)); markSeq(); };
+    st.append(el('span', 'stt'), el('div', 'spacer'), once, rs);
+    frag.appendChild(st);
+  }
+  return frag;
+}
+// highlight the action the next fire of this event runs
+function markSeq() {
+  if (!ACT.el) return;
+  for (const al of ACT.el.querySelectorAll('.alist.seq')) {
+    const k = al.dataset.k, l = S.actions.get(k) || [], o = S.actOpts.get(k) || {};
+    let i = seqPos(k, ACT.path); const done = i >= l.length && !!o.once; if (i >= l.length) i = 0;
+    al.querySelectorAll('.arow').forEach((r, j) => r.classList.toggle('next', !done && j === i));
+    const st = [...ACT.el.querySelectorAll('.seqst')].find((x) => x.dataset.k === k);
+    if (st) st.querySelector('.stt').textContent = !l.length ? '' : done ? `All ${l.length} ran. Reset to start over` : `Next fire runs #${i + 1} of ${l.length}`;
+  }
 }
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && ACT.el) { const b = ACT.btn; closeActions(); if (b && b.isConnected) b.focus(); } });
 addEventListener('resize', placeActions);
 
 // JSON: version 2 adds "all" (actions for every object of a view model; "event" is then the path inside the object), "own"
-// (the target is the event's object's own, by its path inside the object), "delay" (ms) and "random" (min/max or pick). Version 1 files still import.
+// (the target is the event's object's own, by its path inside the object), "delay" (ms), "random" (min/max or pick) and, per event,
+// "sequence" (one action per fire, in order) with "stopAfterLast". Version 1 files still import.
 function exportActions() {
   const events = [...S.actions].filter(([, l]) => l.length).map(([k, l]) => {
     const fam = isFamKey(k) ? famParts(k) : null;
-    return Object.assign(fam ? { all: fam.vm, event: fam.rel } : { event: k }, {
+    const o = S.actOpts.get(k) || {};
+    return Object.assign(fam ? { all: fam.vm, event: fam.rel } : { event: k }, o.seq ? { sequence: true } : null, o.seq && o.once ? { stopAfterLast: true } : null, {
       actions: l.map((a) => {
         const o = a.op === 'fire' ? { fire: a.target } : { set: a.target };
         if (a.own) o.own = true;
@@ -1830,6 +1922,7 @@ async function importActions(file) {
     if (!l.length) continue;
     const key = typeof e.all === 'string' && e.all ? famKey(e.all, e.event) : e.event;
     S.actions.set(key, l); ev++; acts += l.length;
+    if (e.sequence === true) S.actOpts.set(key, { seq: true, once: e.stopAfterLast === true }); else S.actOpts.delete(key);
     // check the names against this file: for "all", against the first object of that view model that has the event
     let obj = null, evOk;
     if (isFamKey(key)) { obj = S.vmNodes.find((n) => !n.isList && n.vmName === e.all && S.trigByPath.has(n.path + '/' + e.event)) || null; evOk = !!obj; }
@@ -2251,7 +2344,7 @@ function revealInTree(path) {
 // The runtime hands every file asset to the inspector's asset loader at load, with its embedded bytes.
 // The inspector keeps the asset and returns false, so the runtime still loads the original itself; a
 // replacement is decoded by the runtime and set on the same asset, live. The .riv file is never changed.
-S.assets = []; S.assetOverrides = new Map(); S.assetView = 'list'; S.assetSort = 'name';
+S.assets = []; S.assetOverrides = new Map(); S.assetView = 'list'; S.assetSort = 'size';
 const kindOf = (a) => a.isImage ? 'image' : a.isFont ? 'font' : a.isAudio ? 'audio' : 'other';
 const ACCEPT = { image: '.png,.jpg,.jpeg,.webp', font: '.ttf,.otf', audio: '.wav,.mp3,.flac,.ogg' };
 const fmtBytes = (n) => n == null ? '–' : n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
@@ -3057,7 +3150,7 @@ function closeFile() {
   $('cardsEmpty').hidden = false; $('nestCount').textContent = '';
   ['selArtboard', 'selSm', 'selInst'].forEach((id) => { $(id).innerHTML = ''; $(id).disabled = true; });
   ['btnClose', 'btnRestart', 'btnRec'].forEach((id) => ($(id).disabled = true));
-  S.actions = new Map(); closeActions(); updateActUI();
+  S.actions = new Map(); S.actOpts = new Map(); S.actSeq = new Map(); closeActions(); updateActUI();
   $('dims').hidden = true; $('empty').hidden = false; showMsg('');
   $('fname').textContent = 'No file loaded'; $('fname').title = ''; $('liveDot').classList.remove('live');
   $('viewer').hidden = true;

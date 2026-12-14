@@ -19,6 +19,8 @@ Files never leave your browser: nothing is uploaded anywhere.
 - **Actions:** stand in for the game's code. Every event (a trigger the file fires) has a lightning button, both in the Data panel and on its chip in Nested objects. The button opens a popup to the right of the Data panel. Use it to add actions that run each time the event fires: **fire** a trigger that's set from code, or **set** a value that's set from code (any view model).
   - **Delay:** each action can wait a number of ms before it runs. The wait follows Speed and Pause, and Restart drops waits still pending.
   - **Random values (dice button):** a set action can pick a new value each time. Numbers take a range (whole numbers when both ends are whole). Booleans pick true or false. Enums pick from the values you highlight, or from any value if none are highlighted. Strings and colors pick from a comma-separated list; an empty color list picks any color.
+  - **One per fire, in order:** with two or more actions, choose **Run: One per fire, in order**. The 1st fire runs action 1, the 2nd fire runs action 2, and so on. After the last it starts again from action 1, unless you tick **Stop after the last**. The popup highlights the action that runs next. **Reset** or Restart starts again from action 1. With "apply to all objects", each object keeps its own place in the list.
+  - **Show filters:** the target lists show **Runtime** (set from code), **Nested objects** and **Not runtime** (set by the file itself, such as events and bound values; the file may overwrite them). Runtime and Nested objects are on by default. The filters are remembered, and an event's own object always shows its targets.
   - **Nested objects:** for an event inside an object such as `Cup_2/user_click`, the target list shows the object's own triggers and values first, then everything outside the object. **Apply to all N objects** gives the actions to every object of that view model, and each object uses its own targets. For example, every `Cup_n/user_click` fires that cup's `cup_reveal`.
   - An event with actions shows the button in violet with the number of actions and a violet bar on its row.
   - When actions run, the trigger log shows them tagged `action`.
@@ -46,7 +48,7 @@ Files never leave your browser: nothing is uploaded anywhere.
 - **File size breakdown:** above the assets, a bar showing what the .riv's bytes are: images, fonts, sounds, keyframes, state machines, data binding, shapes and paints, text, bones and constraints, layout, scripts and other. Every object in the file is counted under its type's group, so the numbers add up to the file size exactly. Click `+N` to see every group with its size.
 - **Recording:** record the artboard (or the whole tab) to MP4, with the sound the file plays.
 
-Panels are resizable: drag the bars between them; double-click a bar to reset it.
+Nested objects start in grid view and assets are sorted by size. Panels are resizable: drag the bars between them; double-click a bar to reset it.
 
 **Winter theme:** falling snow (kept off the player, so the artboard stays clear), Santa hats on the panels and the mascot, string lights along the top, and bluer panels. It's decoration only: it draws on a layer above the page that takes no clicks and doesn't touch the file, the runtime or its frame timing. It hides while you record the tab. Turn it off with the snowflake button in the top bar; the page remembers your choice.
 
