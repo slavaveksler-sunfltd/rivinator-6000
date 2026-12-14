@@ -596,7 +596,7 @@ html.winter .bar { padding-top: 20px; }
 .actbtn.mini { height: 20px; min-width: 20px; margin-left: -5px; border-radius: 0 5px 5px 0; padding: 0 4px; font-size: 10px; flex: none; }
 .actbtn.mini svg { width: 10px; height: 10px; }
 .src.action { color: var(--act); background: color-mix(in srgb, var(--act) 14%, transparent); }
-.actpop { position: fixed; z-index: 55; width: min(460px, calc(100vw - 16px)); max-height: min(80vh, 640px); overflow: auto; display: grid; gap: 10px; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 36px rgba(0, 0, 0, .35); }
+.actpop { position: fixed; z-index: 55; width: min(460px, calc(100vw - 16px)); overflow: auto; display: grid; gap: 10px; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 36px rgba(0, 0, 0, .35); }
 .actpop .ah { display: flex; align-items: center; gap: 8px; }
 .actpop .ah .ic { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; color: var(--act); background: color-mix(in srgb, var(--act) 14%, transparent); flex: none; }
 .actpop .ah .ic svg { width: 13px; height: 13px; }
@@ -1641,19 +1641,32 @@ function openActions(path, btn) {
   ACT.el = el('div', 'actpop'); ACT.el.setAttribute('role', 'dialog'); ACT.el.setAttribute('aria-label', 'Actions for ' + path);
   document.body.appendChild(ACT.el);
   document.addEventListener('mousedown', actOutside, true);
+  ACT.top = null;
   renderActions();
+  placeActions(true);
 }
-// to the right of the data panel, centered on the button's height, so the panel stays visible; below the button when there is no room
-function placeActions() {
+// to the right of the data panel, so the panel stays visible, at a fixed spot: its top a little over a fifth of the way down the
+// screen. It stays put and new actions make it grow downward (it scrolls inside at the screen's bottom). Below the button when
+// there is no room beside the panel
+function placeActions(fresh) {
   if (!ACT.el) return;
   const b = ACT.btn && ACT.btn.isConnected ? ACT.btn.getBoundingClientRect() : null;
-  const w = ACT.el.offsetWidth, h = ACT.el.offsetHeight;
   const lc = document.querySelector('.layout > .leftcol'), r = lc && lc.getBoundingClientRect();
-  let x, y;
-  if (r && r.width && r.right + 10 + w <= innerWidth - 8) { x = r.right + 10; y = b ? b.top + b.height / 2 - h / 2 : r.top; }
-  else { x = b ? b.right - w : (innerWidth - w) / 2; y = b ? b.bottom + 6 : 80; if (b && y + h > innerHeight - 8) y = Math.max(8, b.top - h - 6); }
+  ACT.el.style.maxHeight = '';
+  const w = ACT.el.offsetWidth, h = ACT.el.offsetHeight;
+  const side = !!(r && r.width && r.right + 10 + w <= innerWidth - 8);
+  let x;
+  if (fresh || ACT.top == null) {
+    let y;
+    if (side) y = innerHeight * 0.22;
+    else { y = b ? b.bottom + 6 : 80; if (b && y + h > innerHeight - 8) y = Math.max(8, b.top - h - 6); }
+    ACT.top = Math.max(8, Math.min(y, innerHeight - h - 8));
+  }
+  x = side ? r.right + 10 : b ? b.right - w : (innerWidth - w) / 2;
+  ACT.top = Math.max(8, Math.min(ACT.top, innerHeight - 160));
   ACT.el.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px';
-  ACT.el.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
+  ACT.el.style.top = ACT.top + 'px';
+  ACT.el.style.maxHeight = (innerHeight - ACT.top - 8) + 'px';
 }
 // targets (triggers to fire and values to set, in one list): for an event in a nested object, the object's own first,
 // then everything outside it; the chosen one stays listed even when the filters hide its kind
@@ -1904,7 +1917,7 @@ function markSeq() {
   }
 }
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && ACT.el) { const b = ACT.btn; closeActions(); if (b && b.isConnected) b.focus(); } });
-addEventListener('resize', placeActions);
+addEventListener('resize', () => placeActions());
 
 // JSON: version 3 stores blocks: events[].blocks = [{ loop: n (0: forever) } or { continue: true }, actions: [...]]. An event is
 // { event } or, for every object of a view model, { all: view model, event: path inside the object }. An action is { fire } or
