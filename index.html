@@ -627,18 +627,24 @@ html.winter .bar { padding-top: 20px; }
 .actpop .scope input { margin: 0; accent-color: var(--act); }
 .actpop .scope.on { border-color: var(--act); background: color-mix(in srgb, var(--act) 8%, transparent); }
 .actpop .scope span { color: var(--muted); font-size: 11px; margin-left: auto; text-align: right; }
-.actpop .afilt, .actpop .amode { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 11.5px; color: var(--muted); }
-.actpop .afilt > span, .actpop .amode > span { margin-right: 2px; }
-.actpop .alist.seq .arow { grid-template-columns: 20px 34px minmax(0, 1fr) 26px; }
-.actpop .alist.seq .arow .aopts { grid-column: 3 / -1; }
-.actpop .stepn { font: 600 11px var(--mono); color: var(--muted); text-align: center; }
-.actpop .arow.next { border-color: var(--act); box-shadow: 0 0 0 1px var(--act) inset; }
-.actpop .arow.next .stepn { color: var(--act); }
-.actpop .seqst { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
-.actpop .seqst .stt { color: var(--act); font-weight: 600; }
-.actpop .seqst .spacer { flex: 1; }
-.actpop .seqst .once { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
-.actpop .seqst .once input { margin: 0; accent-color: var(--act); }
+.actpop .afilt { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 11.5px; color: var(--muted); }
+.actpop .afilt > span { margin-right: 2px; }
+.actpop .ablks { display: grid; gap: 8px; }
+.actpop .ablk { display: grid; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--raise) 45%, transparent); }
+.actpop .ablk.next { border-color: var(--act); box-shadow: 0 0 0 1px var(--act) inset; }
+.actpop .ablk .bh { display: flex; align-items: center; gap: 8px; min-height: 26px; }
+.actpop .ablk .bn { font: 600 10.5px var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.actpop .ablk.next .bn { color: var(--act); }
+.actpop .ablk .bst { font-size: 11px; color: var(--act); font-weight: 600; }
+.actpop .ablk .bmode { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--muted); }
+.actpop .ablk .lpn { width: 52px; height: 24px; font-size: 12px; text-align: right; margin-left: 4px; }
+.actpop .ablk .lpu { white-space: nowrap; }
+.actpop .ablk .bh .rm { width: 24px; height: 24px; border: 0; background: none; color: var(--muted); border-radius: 6px; font-size: 15px; line-height: 1; }
+.actpop .ablk .bh .rm:hover { background: var(--err-soft); color: var(--err); }
+.actpop .addact { height: 30px; border: 1px dashed color-mix(in srgb, var(--act) 55%, var(--line)); background: none; border-radius: 8px; color: var(--act); font: 600 12px var(--sans); }
+.actpop .addact:hover:not(:disabled) { background: color-mix(in srgb, var(--act) 10%, transparent); border-style: solid; }
+.actpop .addact:disabled { color: var(--muted); border-color: var(--line); }
+.actpop .aempty { padding: 6px; }
 .actpop .asub { font: 600 10.5px var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 2px 0 -2px; }
 .actpop .arow .verb { font: 600 10px var(--sans); text-transform: uppercase; letter-spacing: .05em; text-align: center; border-radius: 4px; padding: 3px 0; }
 .actpop .arow.fire .verb { color: var(--t-trig); background: color-mix(in srgb, var(--t-trig) 14%, transparent); }
@@ -878,7 +884,7 @@ const S = {
   root: null, tree: null, triggers: [], values: [], vmNodes: [], subs: [], pinned: null, vmRows: new Map(),
   hostPending: new Map(), collapsed: new Set(), logN: 0, logEntries: [], shots: [],
   thumbFile: null, thumbNative: null, abByVm: null, cards: [], cardOf: new Map(),
-  actions: new Map(), actOpts: new Map(), actSeq: new Map(), actPending: new Map(), trigByPath: new Map(), valByPath: new Map(), actQueue: [],
+  actions: new Map(), actSeq: new Map(), actPending: new Map(), trigByPath: new Map(), valByPath: new Map(), actQueue: [],
 };
 (function tick(t) { S.frame++; if (S.actQueue.length) runActQueue(); if (t !== undefined) perfTick(t); window.__realRAF(tick); })();
 
@@ -1127,7 +1133,7 @@ function loadBuffer(buf, name) {
   try { const b = parseRivBinds(buf); S.binds = b.complete ? b : null; S.sizes = { groups: b.sizes, total: b.total }; S.textRunsAll = b.textRuns; } catch (e) { S.binds = null; }
   renderFileSize();
   S.artboard = null; S.sm = null; S.inst = null; S.collapsed.clear(); S.seenVm = new Set();
-  S.actions = new Map(); S.actOpts = new Map(); S.actSeq = new Map(); closeActions(); updateActUI();
+  S.actions = new Map(); S.actSeq = new Map(); closeActions(); updateActUI();
   $('fname').textContent = S.fileName; $('fname').title = S.fileName;
   clearLog();
   return boot();
@@ -1455,8 +1461,10 @@ function onTriggerInner(t) {
    loading or closing a file or reloading the page clears them, and the .riv is never changed. Export / Import saves them as JSON.
    An event inside a nested object (Cup_2/user_click) can point at that object's own triggers and values (stored by their name
    inside the object), and its actions can apply to every object of the same view model: Cup_n/user_click fires Cup_n's open_box.
-   S.actions keys: an event's path, or famKey(view model, path inside the object) for "all objects". */
-const ACT = { el: null, path: '', btn: null, all: false };
+   S.actions keys: an event's path, or famKey(view model, path inside the object) for "all objects". Each holds a list of blocks
+   { loop, cont, acts }: a fire runs the current block's actions. A "continue" block runs once and the next fire goes to the next
+   block; a "loop" block runs on loop fires (0: forever) before moving on. After the last block it starts over from the first. */
+const ACT = { el: null, path: '', key: '', btn: null, all: false };
 const DICE = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2.4"/><circle cx="5.4" cy="5.4" r=".9" fill="currentColor" stroke="none"/><circle cx="10.6" cy="10.6" r=".9" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r=".9" fill="currentColor" stroke="none"/><circle cx="10.6" cy="5.4" r=".9" fill="currentColor" stroke="none"/><circle cx="5.4" cy="10.6" r=".9" fill="currentColor" stroke="none"/></svg>';
 const VAL_TYPES = ['number', 'integer', 'string', 'boolean', 'enumType', 'color'];
 const famKey = (vm, rel) => 'all\n' + vm + '\n' + rel;
@@ -1483,11 +1491,15 @@ function famOf(t) {
     .sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true, sensitivity: 'base' })) : [obj];
   return { obj, rel, key: obj.vmName ? famKey(obj.vmName, rel) : '', sibs };
 }
+const newBlock = () => ({ loop: 0, acts: [] });
+const nActs = (bl) => (bl || []).reduce((n, b) => n + b.acts.length, 0);
 function actCount(t) {
   if (!t) return 0;
   const f = objOf(t) ? famOf(t) : null;
-  return (S.actions.get(t.path) || []).length + (f && f.key ? (S.actions.get(f.key) || []).length : 0);
+  return nActs(S.actions.get(t.path)) + (f && f.key ? nActs(S.actions.get(f.key)) : 0);
 }
+// a block that loops forever must not sit before another block: it becomes "continue"
+function fixBlocks(bl) { bl.forEach((b, i) => { if (i < bl.length - 1 && !b.cont && !(Number(b.loop) > 0)) b.cont = true; }); return bl; }
 // the popup's filters (kept between visits): set from code (runtime), inside nested objects, set by the file itself (not runtime)
 const ACT_F_KEY = 'rivinator.actFilter';
 const ACTF = (() => { const d = { rt: true, nested: true, file: false }; try { return Object.assign(d, JSON.parse(localStorage.getItem(ACT_F_KEY) || '{}')); } catch (e) { return d; } })();
@@ -1541,31 +1553,30 @@ function doAction(a, obj) {
     logRow({ path: v.path, owner: v.parent && v.parent.path || '', name: v.name + ' = ' + fmtVal(v, val) + (a.rand ? ' (random)' : ''), src: 'action', qa: false, origin: 'runtime', t: (vnow() - S.t0) / 1000, f: S.frame - S.f0 });
   }
 }
-// "One per fire, in order": each event keeps its place in the list (per object for "all objects"); Restart starts it over
+// each event keeps its place in the blocks (per object for "all objects"): { gen, b: block, c: fires of that block so far }.
+// Restart (a new gen) starts it over from block 1
 const seqKey = (k, p) => k + '\n@' + p;
-const seqPos = (k, p) => { const x = S.actSeq.get(seqKey(k, p)); return x && x.gen === S.gen ? x.i : 0; };
+function seqState(k, p, bl) { const x = S.actSeq.get(seqKey(k, p)); return x && x.gen === S.gen && x.b < bl.length ? x : { gen: S.gen, b: 0, c: 0 }; }
 function runActions(t) {
   const f = objOf(t) ? famOf(t) : null, lists = [];
-  if (f && f.key) { const l = S.actions.get(f.key); if (l && l.length) lists.push([f.key, l]); }
-  const own = S.actions.get(t.path); if (own && own.length) lists.push([t.path, own]);
+  if (f && f.key) { const bl = S.actions.get(f.key); if (nActs(bl)) lists.push([f.key, bl]); }
+  const own = S.actions.get(t.path); if (nActs(own)) lists.push([t.path, own]);
   if (!lists.length) return;
   if (S.actFrame !== S.frame) { S.actFrame = S.frame; S.actRuns = 0; }
   if (++S.actRuns > 40) { if (!S.actWarned) { S.actWarned = true; toast('Actions paused this frame: they keep setting each other off'); } return; }
   const obj = f ? f.obj : null;
-  for (const [k, l] of lists) {
-    let run = l;
-    const o = S.actOpts.get(k);
-    if (o && o.seq) {
-      let i = seqPos(k, t.path);
-      if (i >= l.length) { if (o.once) continue; i = 0; }
-      run = [l[i]]; S.actSeq.set(seqKey(k, t.path), { gen: S.gen, i: i + 1 });
-    }
-    for (const a of run) {
+  for (const [k, bl] of lists) {
+    const st = seqState(k, t.path, bl), blk = bl[st.b];
+    for (const a of blk.acts) {
       const d = Math.max(0, Number(a.delay) || 0);
       // delays run on the player's clock: they stretch at 0.5× speed and wait while it is paused; Restart drops them
       if (d > 0) S.actQueue.push({ due: vnow() + d, gen: S.gen, a, obj });
       else doAction(a, obj);
     }
+    const n = Math.max(0, Math.round(Number(blk.loop) || 0));
+    st.c++;
+    if (blk.cont || (n > 0 && st.c >= n)) { st.b = (st.b + 1) % bl.length; st.c = 0; }
+    S.actSeq.set(seqKey(k, t.path), st);
   }
   if (ACT.el && ACT.path === t.path) markSeq();
 }
@@ -1596,7 +1607,8 @@ function actButton(t, cls) {
   return ab;
 }
 function updateActUI() {
-  for (const [k, l] of S.actions) if (!l.length) S.actions.delete(k);
+  // an event without actions is dropped, except the one open in the popup (its empty blocks are being set up)
+  for (const [k, bl] of S.actions) if (!nActs(bl) && !(ACT.el && (k === ACT.path || k === ACT.key))) S.actions.delete(k);
   const n = S.actions.size, loaded = !!S.r && !!S.buf;
   $('actCount').textContent = n ? String(n) : '';
   $('btnActExport').disabled = !loaded || !n;
@@ -1605,8 +1617,9 @@ function updateActUI() {
 }
 function closeActions() {
   if (!ACT.el) { ACT.path = ''; return; }
-  ACT.el.remove(); ACT.el = null; ACT.path = ''; ACT.btn = null;
+  ACT.el.remove(); ACT.el = null; ACT.path = ''; ACT.key = ''; ACT.btn = null;
   document.removeEventListener('mousedown', actOutside, true);
+  updateActUI();
 }
 function actOutside(e) { if (ACT.el && !ACT.el.contains(e.target) && !(ACT.btn && ACT.btn.contains(e.target)) && !e.target.closest('.actbtn')) closeActions(); }
 function openActions(path, btn) {
@@ -1614,7 +1627,7 @@ function openActions(path, btn) {
   closeActions();
   ACT.path = path; ACT.btn = btn;
   const t = S.trigByPath.get(path), f = t && objOf(t) ? famOf(t) : null;
-  ACT.all = !!(f && f.key && (S.actions.get(f.key) || []).length);
+  ACT.all = !!(f && f.key && nActs(S.actions.get(f.key)));
   ACT.el = el('div', 'actpop'); ACT.el.setAttribute('role', 'dialog'); ACT.el.setAttribute('aria-label', 'Actions for ' + path);
   document.body.appendChild(ACT.el);
   document.addEventListener('mousedown', actOutside, true);
@@ -1632,20 +1645,21 @@ function placeActions() {
   ACT.el.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px';
   ACT.el.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
 }
-// targets: for an event in a nested object, the object's own triggers / values first, then everything outside it
-function targetSelect(kind, a, ctx) {
+// targets (triggers to fire and values to set, in one list): for an event in a nested object, the object's own first,
+// then everything outside it; the chosen one stays listed even when the filters hide its kind
+const nodeOf = (a, obj) => (a.op === 'fire' ? S.trigByPath : S.valByPath).get(actPath(a, obj));
+function targetSelect(a, ctx) {
   const sel = el('select');
   const obj = ctx.f && ctx.f.obj, pre = obj ? obj.path + '/' : null;
-  let list = actTargets(kind, pre);
-  // the chosen target stays in the list even when the filters hide its kind
-  const cur = (kind === 'fire' ? S.trigByPath : S.valByPath).get(actPath(a, obj));
-  if (cur && !list.includes(cur)) list = [...list, cur];
-  const typ = (n) => (kind === 'set' ? '  · ' + typeLabel(n.type) : '') + (isRtNode(n) ? '' : '  · set by the file');
-  const opt = (val, label, parent) => { const o = el('option', null, label); o.value = val; parent.appendChild(o); return o; };
+  let list = [...actTargets('fire', pre), ...actTargets('set', pre)];
+  const cur = nodeOf(a, obj); if (cur && !list.includes(cur)) list.push(cur);
+  const label = (n, name) => n.kind === 'trigger' ? '▶ ' + name + (isRtNode(n) ? '' : '  · event')
+    : name + '  · ' + typeLabel(n.type) + (isRtNode(n) ? '' : '  · set by the file');
+  const opt = (val, text, parent) => { const o = el('option', null, text); o.value = val; parent.appendChild(o); };
   const mine = pre ? list.filter((n) => n.path.startsWith(pre)) : [];
   if (mine.length) {
     const og = el('optgroup'); og.label = ctx.all ? `Each object's own (${obj.vmName})` : `This object (${obj.path})`;
-    for (const n of mine) opt('own:' + n.path.slice(pre.length), n.path.slice(pre.length) + typ(n), og);
+    for (const n of mine) opt('own:' + n.path.slice(pre.length), label(n, n.path.slice(pre.length)), og);
     sel.appendChild(og);
   }
   const groups = new Map();
@@ -1654,13 +1668,20 @@ function targetSelect(kind, a, ctx) {
   const keys = [...groups.keys()].sort((p, q) => (p === mainKey ? -1 : q === mainKey ? 1 : 0));
   for (const g of keys) {
     const og = el('optgroup'); og.label = pre ? 'Outside the object: ' + g : g;
-    for (const n of groups.get(g)) opt('ext:' + n.path, n.path + typ(n), og);
+    for (const n of groups.get(g)) opt('ext:' + n.path, label(n, n.path), og);
     sel.appendChild(og);
   }
   const cv = (a.own ? 'own:' : 'ext:') + a.target;
   if (![...sel.options].some((o) => o.value === cv)) { const o = el('option', null, (a.own ? '(own) ' : '') + a.target + ' (not in this file)'); o.value = cv; sel.prepend(o); }
   sel.value = cv;
   return sel;
+}
+// a new action: the event's object's own trigger first, then any trigger, then a value
+function newAction(pre) {
+  const tr = actTargets('fire', pre), vs = actTargets('set', pre), own = (l) => pre && l.find((n) => n.path.startsWith(pre));
+  const n = own(tr) || tr[0] || own(vs) || vs[0]; if (!n) return null;
+  const isOwn = !!(pre && n.path.startsWith(pre)), target = isOwn ? n.path.slice(pre.length) : n.path;
+  return n.kind === 'trigger' ? { op: 'fire', target, own: isOwn } : { op: 'set', target, own: isOwn, value: currentActVal(n) };
 }
 function valueControl(v, a, onChange) {
   let c;
@@ -1714,17 +1735,19 @@ function randomControl(v, a, onChange) {
   }
   return box;
 }
-function actionRow(a, i, list, ctx, changed, seq) {
+function actionRow(a, i, list, ctx, changed) {
   const row = el('div', 'arow ' + a.op);
-  if (seq) { const n = el('span', 'stepn', String(i + 1)); n.title = 'Runs on fire ' + (i + 1) + (list.length > 1 ? ', ' + (i + 1 + list.length) + ', …' : ''); row.appendChild(n); }
   const obj = ctx.f && ctx.f.obj;
   const verb = el('span', 'verb', a.op === 'fire' ? 'Fire' : 'Set');
-  const sel = targetSelect(a.op, a, ctx); sel.setAttribute('aria-label', (a.op === 'fire' ? 'Trigger to fire' : 'Value to set') + ' (action ' + (i + 1) + ')');
-  const tgt = (a.op === 'fire' ? S.trigByPath : S.valByPath).get(actPath(a, obj));
+  const sel = targetSelect(a, ctx); sel.setAttribute('aria-label', 'Trigger to fire or value to set (action ' + (i + 1) + ')');
+  const tgt = nodeOf(a, obj);
   if (!tgt) row.classList.add('missing');
+  // picking a trigger makes it a fire action, picking a value a set action
   sel.onchange = () => {
     const [k, ...rest] = sel.value.split(':'); a.own = k === 'own'; a.target = rest.join(':');
-    if (a.op === 'set') { const v = S.valByPath.get(actPath(a, obj)); a.value = v ? currentActVal(v) : ''; delete a.min; delete a.max; delete a.pick; }
+    const p = actPath(a, obj), v = S.valByPath.get(p);
+    delete a.min; delete a.max; delete a.pick; delete a.rand;
+    if (S.trigByPath.has(p)) { a.op = 'fire'; delete a.value; } else { a.op = 'set'; a.value = v ? currentActVal(v) : ''; }
     changed(); renderActions();
   };
   const rm = el('button', 'rm', '×'); rm.title = 'Remove this action'; rm.setAttribute('aria-label', rm.title);
@@ -1757,8 +1780,9 @@ function renderActions() {
   if (!canAll) ACT.all = false;
   const key = ACT.all ? f.key : path;
   const ctx = { f, all: ACT.all };
-  const list = S.actions.get(key) || [];
-  const changedFor = (k, l) => () => { if (l.length) S.actions.set(k, l); else S.actions.delete(k); updateActUI(); };
+  ACT.key = key;
+  if (!S.actions.has(key)) S.actions.set(key, [newBlock()]);
+  const blocks = S.actions.get(key);
   box.innerHTML = '';
   const head = el('div', 'ah');
   const ic = el('span', 'ic'); ic.innerHTML = BOLT;
@@ -1766,7 +1790,7 @@ function renderActions() {
   const tt = el('div', 'tt'); tt.append(el('b', null, 'When ' + (ACT.all ? f.rel : t ? t.name : path) + ' fires'), el('span', null, sub));
   const x = el('button', 'x', '×'); x.title = 'Close'; x.setAttribute('aria-label', 'Close'); x.onclick = closeActions;
   head.append(ic, tt, x);
-  box.append(head, el('p', 'hint', 'Runs every time this event fires, from the file or from the Fire button, right away or after a delay (or one action per fire, in order). Kept until you load or close a file or reload the page (Restart keeps it). The .riv is not changed.'));
+  box.append(head, el('p', 'hint', 'Each fire of this event, from the file or the Fire button, runs the actions of the current block. Add more blocks to change what later fires do. Kept until you load or close a file or reload the page (Restart keeps them, and starts again from block 1). The .riv is not changed.'));
   if (canAll) {
     const sc = el('label', 'scope' + (ACT.all ? ' on' : ''));
     const cb = el('input'); cb.type = 'checkbox'; cb.checked = ACT.all;
@@ -1775,12 +1799,10 @@ function renderActions() {
     sc.title = `Each object's ${f.rel} runs these actions; "own" targets are that object's own (${names.join(', ')})`;
     // turning it on moves this event's actions to every object; off moves them back to this one (the others lose them)
     cb.onchange = () => {
-      const mine = S.actions.get(path) || [], fam = S.actions.get(f.key) || [];
+      const mine = S.actions.get(path), fam = S.actions.get(f.key);
       const [to, from] = cb.checked ? [f.key, path] : [path, f.key];
-      S.actions.set(to, cb.checked ? [...fam, ...mine] : [...fam, ...mine]); S.actions.delete(from);
-      // the run mode moves with the actions
-      if (!S.actOpts.has(to) && S.actOpts.has(from)) S.actOpts.set(to, S.actOpts.get(from));
-      S.actOpts.delete(from);
+      const merged = [...(nActs(fam) ? fam : []), ...(nActs(mine) ? mine : [])];
+      S.actions.set(to, merged.length ? fixBlocks(merged) : [newBlock()]); S.actions.delete(from);
       ACT.all = cb.checked; updateActUI(); renderActions();
     };
     box.appendChild(sc);
@@ -1796,99 +1818,121 @@ function renderActions() {
     fl.appendChild(b);
   });
   box.appendChild(fl);
-  box.appendChild(listBlock(key, list, ctx));
+  box.appendChild(blocksView(key, blocks, ctx, pre));
   // with "all objects" on, actions this object had on its own before still run: listed under it
-  const extra = ACT.all ? S.actions.get(path) || [] : [];
-  if (extra.length) box.append(el('div', 'asub', 'Also, only on ' + f.obj.path), listBlock(path, extra, ctx));
+  const extra = ACT.all ? S.actions.get(path) : null;
+  if (nActs(extra)) box.append(el('div', 'asub', 'Also, only on ' + f.obj.path), blocksView(path, extra, ctx, pre));
   const bar = el('div', 'abar');
-  const add = (op, label) => {
-    const b = el('button', 'tog', label); const opts = actTargets(op, pre);
-    b.disabled = !opts.length;
-    if (!opts.length) b.title = allTargets(op).length ? 'Nothing matches the filters above' : op === 'fire' ? 'This file has no triggers to fire' : 'This file has no values to set';
-    b.onclick = () => {
-      // an event in an object starts on the object's own triggers / values when it has some
-      const n = (pre && opts.find((o) => o.path.startsWith(pre))) || opts[0];
-      const own = !!(pre && n.path.startsWith(pre)), target = own ? n.path.slice(pre.length) : n.path;
-      list.push(op === 'fire' ? { op, target, own } : { op, target, own, value: currentActVal(n) });
-      changedFor(key, list)(); renderActions();
-    };
-    return b;
-  };
+  const addB = el('button', 'tog', '+ Add block'); addB.title = 'Add a block below: the block above it switches to Continue, so the fire after it runs this one';
+  addB.onclick = () => { blocks.push(newBlock()); fixBlocks(blocks); updateActUI(); renderActions(); };
+  const reset = el('button', 'tog', 'Start over'); reset.title = 'The next fire runs block 1 again (Restart does this too)';
+  reset.onclick = () => { S.actSeq.delete(seqKey(key, path)); markSeq(); };
+  reset.hidden = blocks.length < 2;
   const test = el('button', 'tog', 'Fire event'); test.title = 'Fire ' + path + ' now: its actions run too'; test.disabled = !t; test.onclick = () => t && fireTrigger(t);
-  bar.append(add('fire', '+ Fire a trigger'), add('set', '+ Set a value'), el('div', 'spacer'), test);
+  bar.append(addB, reset, el('div', 'spacer'), test);
   box.appendChild(bar);
   markSeq();
   placeActions();
 }
-// an action list with its run mode: all of them on every fire, or one per fire in order (1st fire: #1, 2nd fire: #2…)
-function listBlock(k, list, ctx) {
-  const frag = document.createDocumentFragment();
-  const o = S.actOpts.get(k) || {};
-  const changed = () => { if (list.length) S.actions.set(k, list); else S.actions.delete(k); updateActUI(); };
-  if (list.length > 1 || o.seq) {
-    const md = el('div', 'amode');
-    const b1 = el('button', 'pick', 'All, every fire'), b2 = el('button', 'pick', 'One per fire, in order');
-    b1.setAttribute('aria-pressed', String(!o.seq)); b2.setAttribute('aria-pressed', String(!!o.seq));
-    b1.title = 'Every time the event fires, run all of these actions';
-    b2.title = 'The 1st fire runs action 1, the 2nd fire action 2, and so on';
-    const set = (seq) => { const n = Object.assign({}, S.actOpts.get(k), { seq }); if (seq) S.actOpts.set(k, n); else S.actOpts.delete(k); renderActions(); };
-    b1.onclick = () => set(false); b2.onclick = () => set(true);
-    md.append(el('span', null, 'Run'), b1, b2);
-    frag.appendChild(md);
-  }
-  const al = el('div', 'alist' + (o.seq ? ' seq' : '')); al.dataset.k = k;
-  if (!list.length) al.appendChild(el('div', 'aempty', 'No actions yet. Add one below.'));
-  list.forEach((a, i) => al.appendChild(actionRow(a, i, list, ctx, changed, !!o.seq)));
-  frag.appendChild(al);
-  if (o.seq && list.length) {
-    const st = el('div', 'seqst'); st.dataset.k = k;
-    const once = el('label', 'once'), cb = el('input'); cb.type = 'checkbox'; cb.checked = !!o.once;
-    cb.onchange = () => { S.actOpts.set(k, Object.assign({}, S.actOpts.get(k), { once: cb.checked })); markSeq(); };
-    once.append(cb, document.createTextNode('Stop after the last'));
-    once.title = 'Off: after the last action, the next fire starts again from action 1';
-    const rs = el('button', 'tog', 'Reset'); rs.title = 'Start again from action 1 (Restart does this too)';
-    rs.onclick = () => { S.actSeq.delete(seqKey(k, ACT.path)); markSeq(); };
-    st.append(el('span', 'stt'), el('div', 'spacer'), once, rs);
-    frag.appendChild(st);
-  }
-  return frag;
+// the blocks of one action list: each with its actions, + Add action, and Loop (× times, 0 = forever) or Continue
+function blocksView(k, blocks, ctx, pre) {
+  const wrap = el('div', 'ablks'); wrap.dataset.k = k;
+  const changed = () => updateActUI();
+  blocks.forEach((blk, bi) => {
+    const bx = el('div', 'ablk' + (blocks.length > 1 ? ' multi' : ''));
+    const bh = el('div', 'bh');
+    bh.append(el('span', 'bn', blocks.length > 1 ? 'Block ' + (bi + 1) : 'Every fire'), el('span', 'bst'));
+    const md = el('div', 'bmode');
+    const lp = el('button', 'pick', 'Loop'), ct = el('button', 'pick', 'Continue');
+    lp.setAttribute('aria-pressed', String(!blk.cont)); ct.setAttribute('aria-pressed', String(!!blk.cont));
+    lp.title = 'Run this block on every fire, the number of times set (0: forever), then move on to the next block';
+    ct.title = 'Run this block once, then the next fire runs the next block';
+    lp.onclick = () => { blk.cont = false; renderActions(); }; ct.onclick = () => { blk.cont = true; renderActions(); };
+    md.append(lp, ct);
+    if (!blk.cont) {
+      const ni = el('input', 'lpn'); ni.type = 'number'; ni.min = '0'; ni.step = '1'; ni.value = String(Math.max(0, Math.round(Number(blk.loop) || 0)));
+      ni.setAttribute('aria-label', 'Times to loop block ' + (bi + 1) + ' (0: forever)');
+      const unit = el('span', 'lpu', Number(blk.loop) > 0 ? '×' : '× forever');
+      ni.oninput = () => { blk.loop = Math.max(0, Math.round(Number(ni.value) || 0)); unit.textContent = blk.loop > 0 ? '×' : '× forever'; markSeq(); };
+      md.append(ni, unit);
+    }
+    bh.appendChild(md);
+    if (blocks.length > 1) {
+      const rm = el('button', 'rm', '×'); rm.title = 'Remove block ' + (bi + 1); rm.setAttribute('aria-label', rm.title);
+      rm.onclick = () => { blocks.splice(bi, 1); S.actSeq.delete(seqKey(k, ACT.path)); updateActUI(); renderActions(); };
+      bh.appendChild(rm);
+    }
+    bx.appendChild(bh);
+    const al = el('div', 'alist');
+    if (!blk.acts.length) al.appendChild(el('div', 'aempty', blocks.length > 1 ? 'Empty: this fire does nothing.' : 'No actions yet.'));
+    blk.acts.forEach((a, i) => al.appendChild(actionRow(a, i, blk.acts, ctx, changed)));
+    bx.appendChild(al);
+    const add = el('button', 'addact', '+ Add action');
+    const can = actTargets('fire', pre).length + actTargets('set', pre).length > 0;
+    add.disabled = !can; add.title = can ? 'Fire a trigger or set a value when this block runs' : (allTargets('fire').length + allTargets('set').length ? 'Nothing matches the filters above' : 'This file has nothing to fire or set');
+    add.onclick = () => { const a = newAction(pre); if (a) { blk.acts.push(a); updateActUI(); renderActions(); } };
+    bx.appendChild(add);
+    wrap.appendChild(bx);
+  });
+  return wrap;
 }
-// highlight the action the next fire of this event runs
+// mark the block the next fire of this event runs, with its loop count
 function markSeq() {
   if (!ACT.el) return;
-  for (const al of ACT.el.querySelectorAll('.alist.seq')) {
-    const k = al.dataset.k, l = S.actions.get(k) || [], o = S.actOpts.get(k) || {};
-    let i = seqPos(k, ACT.path); const done = i >= l.length && !!o.once; if (i >= l.length) i = 0;
-    al.querySelectorAll('.arow').forEach((r, j) => r.classList.toggle('next', !done && j === i));
-    const st = [...ACT.el.querySelectorAll('.seqst')].find((x) => x.dataset.k === k);
-    if (st) st.querySelector('.stt').textContent = !l.length ? '' : done ? `All ${l.length} ran. Reset to start over` : `Next fire runs #${i + 1} of ${l.length}`;
+  for (const w of ACT.el.querySelectorAll('.ablks')) {
+    const bl = S.actions.get(w.dataset.k) || []; if (bl.length < 2) continue;
+    const st = seqState(w.dataset.k, ACT.path, bl);
+    w.querySelectorAll(':scope > .ablk').forEach((bx, i) => {
+      const on = i === st.b, n = Math.max(0, Math.round(Number(bl[i] && bl[i].loop) || 0));
+      bx.classList.toggle('next', on);
+      bx.querySelector('.bst').textContent = !on ? '' : bl[i].cont || !n ? 'next' : `next · run ${st.c + 1} of ${n}`;
+    });
   }
 }
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && ACT.el) { const b = ACT.btn; closeActions(); if (b && b.isConnected) b.focus(); } });
 addEventListener('resize', placeActions);
 
-// JSON: version 2 adds "all" (actions for every object of a view model; "event" is then the path inside the object), "own"
-// (the target is the event's object's own, by its path inside the object), "delay" (ms), "random" (min/max or pick) and, per event,
-// "sequence" (one action per fire, in order) with "stopAfterLast". Version 1 files still import.
+// JSON: version 3 stores blocks: events[].blocks = [{ loop: n (0: forever) } or { continue: true }, actions: [...]]. An event is
+// { event } or, for every object of a view model, { all: view model, event: path inside the object }. An action is { fire } or
+// { set, value } with "own" (the target is the event's object's own), "delay" (ms) and "random" (min/max or pick).
+// Version 1 and 2 files (a flat actions list, optionally "sequence") still import.
+const actToJson = (a) => {
+  const o = a.op === 'fire' ? { fire: a.target } : { set: a.target };
+  if (a.own) o.own = true;
+  if (a.op === 'set') {
+    if (a.rand) o.random = Object.assign({}, a.min !== undefined ? { min: Number(a.min) } : null, a.max !== undefined ? { max: Number(a.max) } : null, listOf(a.pick).length ? { pick: listOf(a.pick) } : null);
+    o.value = a.value;
+  }
+  if (Number(a.delay) > 0) o.delay = Number(a.delay);
+  return o;
+};
+function actFromJson(a) {
+  if (!a) return null;
+  let x = null;
+  if (typeof a.fire === 'string') x = { op: 'fire', target: a.fire };
+  else if (typeof a.set === 'string' && (a.random || ['number', 'string', 'boolean'].includes(typeof a.value))) {
+    x = { op: 'set', target: a.set, value: a.value === undefined ? '' : a.value };
+    if (a.random && typeof a.random === 'object') {
+      x.rand = true;
+      if (isFinite(Number(a.random.min))) x.min = Number(a.random.min);
+      if (isFinite(Number(a.random.max))) x.max = Number(a.random.max);
+      if (Array.isArray(a.random.pick)) x.pick = listOf(a.random.pick);
+    }
+  }
+  if (!x) return null;
+  if (a.own === true) x.own = true;
+  if (Number(a.delay) > 0) x.delay = Math.round(Number(a.delay));
+  return x;
+}
 function exportActions() {
-  const events = [...S.actions].filter(([, l]) => l.length).map(([k, l]) => {
+  const events = [...S.actions].filter(([, bl]) => nActs(bl)).map(([k, bl]) => {
     const fam = isFamKey(k) ? famParts(k) : null;
-    const o = S.actOpts.get(k) || {};
-    return Object.assign(fam ? { all: fam.vm, event: fam.rel } : { event: k }, o.seq ? { sequence: true } : null, o.seq && o.once ? { stopAfterLast: true } : null, {
-      actions: l.map((a) => {
-        const o = a.op === 'fire' ? { fire: a.target } : { set: a.target };
-        if (a.own) o.own = true;
-        if (a.op === 'set') {
-          if (a.rand) o.random = Object.assign({}, a.min !== undefined ? { min: Number(a.min) } : null, a.max !== undefined ? { max: Number(a.max) } : null, listOf(a.pick).length ? { pick: listOf(a.pick) } : null);
-          o.value = a.value;
-        }
-        if (Number(a.delay) > 0) o.delay = Number(a.delay);
-        return o;
-      }),
+    return Object.assign(fam ? { all: fam.vm, event: fam.rel } : { event: k }, {
+      blocks: bl.map((b) => Object.assign(b.cont ? { continue: true } : { loop: Math.max(0, Math.round(Number(b.loop) || 0)) }, { actions: b.acts.map(actToJson) })),
     });
   });
   if (!events.length) { toast('No actions to export'); return; }
-  const doc = { type: 'rivinator-actions', version: 2, file: S.fileName, artboard: S.artboard, stateMachine: S.sm, exported: new Date().toISOString(), events };
+  const doc = { type: 'rivinator-actions', version: 3, file: S.fileName, artboard: S.artboard, stateMachine: S.sm, exported: new Date().toISOString(), events };
   saveFile(new Blob([JSON.stringify(doc, null, 2) + '\n'], { type: 'application/json' }), baseName() + '-actions.json');
 }
 async function importActions(file) {
@@ -1899,35 +1943,24 @@ async function importActions(file) {
   if (!events) { toast('No actions in that file (expected a RIVINATOR actions export)'); return; }
   let ev = 0, acts = 0, missing = 0;
   for (const e of events) {
-    if (!e || typeof e.event !== 'string' || !Array.isArray(e.actions)) continue;
-    const l = [];
-    for (const a of e.actions) {
-      if (!a) continue;
-      let x = null;
-      if (typeof a.fire === 'string') x = { op: 'fire', target: a.fire };
-      else if (typeof a.set === 'string' && (a.random || ['number', 'string', 'boolean'].includes(typeof a.value))) {
-        x = { op: 'set', target: a.set, value: a.value === undefined ? '' : a.value };
-        if (a.random && typeof a.random === 'object') {
-          x.rand = true;
-          if (isFinite(Number(a.random.min))) x.min = Number(a.random.min);
-          if (isFinite(Number(a.random.max))) x.max = Number(a.random.max);
-          if (Array.isArray(a.random.pick)) x.pick = listOf(a.random.pick);
-        }
-      }
-      if (!x) continue;
-      if (a.own === true) x.own = true;
-      if (Number(a.delay) > 0) x.delay = Math.round(Number(a.delay));
-      l.push(x);
+    if (!e || typeof e.event !== 'string') continue;
+    let bl = null;
+    if (Array.isArray(e.blocks)) {
+      bl = e.blocks.filter((b) => b && typeof b === 'object').map((b) => ({ loop: Math.max(0, Math.round(Number(b.loop) || 0)), cont: b.continue === true, acts: (Array.isArray(b.actions) ? b.actions : []).map(actFromJson).filter(Boolean) }));
+    } else if (Array.isArray(e.actions)) {
+      const l = e.actions.map(actFromJson).filter(Boolean);
+      // version 2 "sequence" (one action per fire, in order): a block per action, each running once
+      bl = e.sequence === true ? l.map((a) => ({ loop: 0, cont: true, acts: [a] })) : [{ loop: 0, acts: l }];
     }
-    if (!l.length) continue;
+    if (!bl || !nActs(bl)) continue;
     const key = typeof e.all === 'string' && e.all ? famKey(e.all, e.event) : e.event;
-    S.actions.set(key, l); ev++; acts += l.length;
-    if (e.sequence === true) S.actOpts.set(key, { seq: true, once: e.stopAfterLast === true }); else S.actOpts.delete(key);
+    S.actions.set(key, bl); S.actSeq.forEach((x, sk) => { if (sk.startsWith(key + '\n@')) S.actSeq.delete(sk); });
+    ev++; acts += nActs(bl);
     // check the names against this file: for "all", against the first object of that view model that has the event
     let obj = null, evOk;
     if (isFamKey(key)) { obj = S.vmNodes.find((n) => !n.isList && n.vmName === e.all && S.trigByPath.has(n.path + '/' + e.event)) || null; evOk = !!obj; }
     else { const t = S.trigByPath.get(e.event); evOk = !!t; obj = t ? objOf(t) : null; }
-    if (!evOk || l.some((a) => !(a.op === 'fire' ? S.trigByPath : S.valByPath).has(actPath(a, obj)))) missing++;
+    if (!evOk || bl.some((b) => b.acts.some((a) => !nodeOf(a, obj)))) missing++;
   }
   updateActUI(); if (ACT.path) renderActions();
   if (!ev) { toast('No actions in that file'); return; }
@@ -3150,7 +3183,7 @@ function closeFile() {
   $('cardsEmpty').hidden = false; $('nestCount').textContent = '';
   ['selArtboard', 'selSm', 'selInst'].forEach((id) => { $(id).innerHTML = ''; $(id).disabled = true; });
   ['btnClose', 'btnRestart', 'btnRec'].forEach((id) => ($(id).disabled = true));
-  S.actions = new Map(); S.actOpts = new Map(); S.actSeq = new Map(); closeActions(); updateActUI();
+  S.actions = new Map(); S.actSeq = new Map(); closeActions(); updateActUI();
   $('dims').hidden = true; $('empty').hidden = false; showMsg('');
   $('fname').textContent = 'No file loaded'; $('fname').title = ''; $('liveDot').classList.remove('live');
   $('viewer').hidden = true;
