@@ -631,11 +631,10 @@ html.winter .bar { padding-top: 20px; }
 .actpop .afilt > span { margin-right: 2px; }
 .actpop .ablks { display: grid; gap: 8px; }
 .actpop .ablk { display: grid; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--raise) 45%, transparent); }
-.actpop .ablk.next { border-color: var(--act); box-shadow: 0 0 0 1px var(--act) inset; }
 .actpop .ablk .bh { display: flex; align-items: center; gap: 8px; min-height: 26px; }
 .actpop .ablk .bn { font: 600 10.5px var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-.actpop .ablk.next .bn { color: var(--act); }
-.actpop .ablk .bst { font-size: 11px; color: var(--act); font-weight: 600; }
+.actpop .ablk .bst { font: 600 10px var(--sans); color: var(--act); background: color-mix(in srgb, var(--act) 14%, transparent); border-radius: 8px; padding: 1px 6px; white-space: nowrap; }
+.actpop .ablk .bst:empty { display: none; }
 .actpop .ablk .bmode { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--muted); }
 .actpop .ablk .lpn { width: 40px; height: 24px; padding: 0 4px; font-size: 12px; text-align: center; }
 .actpop .ablk .lpn:disabled { opacity: .4; }
@@ -1813,7 +1812,7 @@ function renderActions() {
   const tt = el('div', 'tt'); tt.append(el('b', null, 'When ' + (ACT.all ? f.rel : t ? t.name : path) + ' fires'), el('span', null, sub));
   const x = el('button', 'x', '×'); x.title = 'Close'; x.setAttribute('aria-label', 'Close'); x.onclick = closeActions;
   head.append(ic, tt, x);
-  box.append(head, el('p', 'hint', 'Each fire of this event, from the file or the Fire button, runs the actions of the current block. Add more blocks to change what later fires do. Kept until you load or close a file or reload the page (Restart keeps them, and starts again from block 1). The .riv is not changed.'));
+  box.append(head, el('p', 'hint', 'Each fire of this event, from the file or the Fire button, runs the actions of the current step. Add more steps to change what later fires do. Kept until you load or close a file or reload the page (Restart keeps them, and starts again from step 1). The .riv is not changed.'));
   if (canAll) {
     const sc = el('label', 'scope' + (ACT.all ? ' on' : ''));
     const cb = el('input'); cb.type = 'checkbox'; cb.checked = ACT.all;
@@ -1846,7 +1845,7 @@ function renderActions() {
   const extra = ACT.all ? S.actions.get(path) : null;
   if (nActs(extra)) box.append(el('div', 'asub', 'Also, only on ' + f.obj.path), blocksView(path, extra, ctx, pre));
   const bar = el('div', 'abar');
-  const reset = el('button', 'tog', 'Start over'); reset.title = 'The next fire runs block 1 again (Restart does this too)';
+  const reset = el('button', 'tog', 'Start over'); reset.title = 'The next fire runs step 1 again (Restart does this too)';
   reset.onclick = () => { S.actSeq.delete(seqKey(key, path)); markSeq(); };
   reset.hidden = blocks.length < 2;
   if (reset.hidden && !t) bar.hidden = true;
@@ -1865,29 +1864,29 @@ function blocksView(k, blocks, ctx, pre) {
     const bh = el('div', 'bh');
     const can = actTargets('fire', pre).length + actTargets('set', pre).length > 0;
     const add = el('button', 'bico badd'); add.innerHTML = PLUS_IC; add.disabled = !can;
-    add.title = can ? 'Add an action: fire a trigger or set a value when this block runs' : (allTargets('fire').length + allTargets('set').length ? 'Nothing matches the filters above' : 'This file has nothing to fire or set');
-    add.setAttribute('aria-label', 'Add an action to ' + (blocks.length > 1 ? 'block ' + (bi + 1) : 'the block'));
+    add.title = can ? 'Add an action: fire a trigger or set a value when this step runs' : (allTargets('fire').length + allTargets('set').length ? 'Nothing matches the filters above' : 'This file has nothing to fire or set');
+    add.setAttribute('aria-label', 'Add an action to ' + 'step ' + (bi + 1));
     add.onclick = () => { const a = newAction(pre); if (a) { blk.acts.push(a); updateActUI(); renderActions(); } };
-    bh.append(add, el('span', 'bn', blocks.length > 1 ? 'Block ' + (bi + 1) : 'Every fire'), el('span', 'bst'));
+    bh.append(add, el('span', 'bn', 'Step ' + (bi + 1)), el('span', 'bst'));
     const md = el('div', 'bmode');
     // [times] [loop] [continue ↓]: the number is how many fires the block loops for (0: forever); it only counts in loop mode
     const ni = el('input', 'lpn'); ni.type = 'number'; ni.min = '0'; ni.step = '1'; ni.value = String(Math.max(0, Math.round(Number(blk.loop) || 0)));
-    ni.setAttribute('aria-label', 'Times to loop block ' + (bi + 1) + ' (0: forever)'); ni.title = 'Times to loop (0: forever)';
+    ni.setAttribute('aria-label', 'Times to loop step ' + (bi + 1) + ' (0: forever)'); ni.title = 'Times to loop (0: forever)';
     ni.disabled = !!blk.cont;
     ni.oninput = () => { blk.loop = Math.max(0, Math.round(Number(ni.value) || 0)); markSeq(); };
     const lp = el('button', 'bico'), ct = el('button', 'bico');
     lp.innerHTML = LOOP_IC; ct.innerHTML = DOWN_IC;
     lp.setAttribute('aria-pressed', String(!blk.cont)); ct.setAttribute('aria-pressed', String(!!blk.cont));
-    lp.title = 'Loop: run this block on every fire, the number of times set (0: forever), then move on'; lp.setAttribute('aria-label', 'Loop block ' + (bi + 1));
-    ct.title = 'Continue: run this block once, then the next fire runs the next block'; ct.setAttribute('aria-label', 'Continue after block ' + (bi + 1));
+    lp.title = 'Loop: run this step on every fire, the number of times set (0: forever), then move on'; lp.setAttribute('aria-label', 'Loop step ' + (bi + 1));
+    ct.title = 'Continue: run this step once, then the next fire runs the next step'; ct.setAttribute('aria-label', 'Continue after step ' + (bi + 1));
     lp.onclick = () => { blk.cont = false; renderActions(); }; ct.onclick = () => { blk.cont = true; renderActions(); };
     md.append(ni, lp, ct);
     bh.appendChild(md);
-    const dup = el('button', 'bico'); dup.innerHTML = DUP_IC; dup.title = 'Duplicate this block (the copy goes right below it)'; dup.setAttribute('aria-label', 'Duplicate block ' + (bi + 1));
+    const dup = el('button', 'bico'); dup.innerHTML = DUP_IC; dup.title = 'Duplicate this step (the copy goes right below it)'; dup.setAttribute('aria-label', 'Duplicate step ' + (bi + 1));
     dup.onclick = () => { blocks.splice(bi + 1, 0, JSON.parse(JSON.stringify(blk))); fixBlocks(blocks); updateActUI(); renderActions(); };
     bh.appendChild(dup);
     if (blocks.length > 1) {
-      const rm = el('button', 'rm', '×'); rm.title = 'Remove block ' + (bi + 1); rm.setAttribute('aria-label', rm.title);
+      const rm = el('button', 'rm', '×'); rm.title = 'Remove step ' + (bi + 1); rm.setAttribute('aria-label', rm.title);
       rm.onclick = () => { blocks.splice(bi, 1); S.actSeq.delete(seqKey(k, ACT.path)); updateActUI(); renderActions(); };
       bh.appendChild(rm);
     }
@@ -1898,7 +1897,7 @@ function blocksView(k, blocks, ctx, pre) {
     bx.appendChild(al);
     wrap.appendChild(bx);
   });
-  const addB = el('button', 'addact', '+ Add block'); addB.title = 'Add a block below: the block above it switches to continue, so the fire after it runs this one';
+  const addB = el('button', 'addact', '+ Add step'); addB.title = 'Add a step below: the step above it switches to continue, so the fire after it runs this one';
   addB.onclick = () => { blocks.push(newBlock()); fixBlocks(blocks); updateActUI(); renderActions(); };
   wrap.appendChild(addB);
   return wrap;
