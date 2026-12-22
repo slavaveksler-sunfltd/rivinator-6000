@@ -50,6 +50,8 @@ Files never leave your browser: nothing is uploaded anywhere.
 
 Nested objects start in grid view and assets are sorted by size. Panels are resizable: drag the bars between them; double-click a bar to reset it.
 
+**Fun animations:** the bouncing-ball button beside the snowflake makes the interface bouncy: springy buttons and switches, jelly triggers, log lines that bump in, popups and tree rows that bounce into place. It's off by default and the page remembers your choice. It never touches the player, the file or the runtime, and it stays still if your system asks for reduced motion.
+
 **Winter theme:** falling snow (kept off the player, so the artboard stays clear), Santa hats on the panels and the mascot, string lights along the top, and bluer panels. It's decoration only: it draws on a layer above the page that takes no clicks and doesn't touch the file, the runtime or its frame timing. It hides while you record the tab. Turn it off with the snowflake button in the top bar; the page remembers your choice.
 
 ## Running it locally

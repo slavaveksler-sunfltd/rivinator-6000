@@ -660,6 +660,78 @@ html.winter .bar { padding-top: 20px; }
 .actpop .arow .rm:hover { background: var(--err-soft); color: var(--err); }
 .actpop .abar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .actpop .abar .spacer { flex: 1; }
+/* Fun animations (the ball button in the top bar, off by default): everything here sits under html.fun, so off means the page as it was.
+   They use the separate scale / translate / rotate properties, so no element's own transform is touched. Cards and the asset preview only
+   move, never scale: their canvases and images are measured on screen. */
+@media (prefers-reduced-motion: no-preference) {
+html.fun { --soft: cubic-bezier(.34, 1.7, .64, 1); --jelly: cubic-bezier(.3, 2.2, .5, 1); }
+@supports (transition-timing-function: linear(0, 1)) { html.fun {
+  --soft: linear(0, .108, .364, .668, .944, 1.144, 1.251, 1.274, 1.233, 1.158, 1.074, 1.002, .952, .928, .926, .94, .961, .984, 1.003, 1.015, 1.02, 1.02, 1.015, 1.009, 1.003, .998, .995, .994, .995, .996, 1);
+  --jelly: linear(0, .124, .427, .794, 1.122, 1.342, 1.428, 1.391, 1.27, 1.114, .968, .865, .819, .827, .874, .94, 1.004, 1.052, 1.076, 1.076, 1.058, 1.031, 1.002, .98, .968, .967, .973, .985, .997, 1.007, 1.013, 1.014, 1.012, 1.007, 1.002, .998, 1); } }
+/* buttons: grow a little under the pointer, squash when pressed, spring back */
+html.fun :is(.btn, .tog, .recbtn, .icbtn, .firebtn, .actbtn, .chip, .cam, .swatch, .stp, .aplay, .bico, .rm, .dice, .pick, .x, .aacts button, .sw, .caret, .bar select) { transition: scale 550ms var(--jelly), rotate 550ms var(--jelly); }
+html.fun :is(.tbtn, .tcard, .activate, .dd, .ddopt, .addact, .strip button) { transition: scale 550ms var(--jelly); }
+html.fun :is(.btn, .tog, .recbtn, .icbtn, .firebtn, .actbtn, .chip, .cam, .swatch, .aacts button, .bico, .dice, .pick, .bar select):hover:not(:disabled) { scale: 1.07; }
+html.fun :is(.tbtn, .tcard, .activate, .dd, .addact):hover:not(:disabled) { scale: 1.02; }
+html.fun :is(.actpop .rm, .actpop .x):hover { scale: 1.2; rotate: 90deg; }
+html.fun .actpop .dice:hover { rotate: 20deg; }
+html.fun :is(.btn, .tog, .recbtn, .icbtn, .firebtn, .actbtn, .chip, .cam, .swatch, .stp, .aplay, .bico, .rm, .dice, .pick, .x, .aacts button, .sw, .caret):active:not(:disabled) { scale: .82; transition-duration: 70ms; transition-timing-function: ease-out; }
+html.fun :is(.tbtn, .tcard, .activate, .dd, .ddopt, .addact, .strip button):active:not(:disabled) { scale: .95; transition-duration: 70ms; transition-timing-function: ease-out; }
+html.fun .btn:has(+ input[type=file]):active { scale: .9; }
+html.fun .sw::after { transition: transform 550ms var(--soft); }
+/* triggers firing: the same flash, plus a jelly squash; counts and play icons jump */
+html.fun :is(.tbtn, .activate, .tr.rtcard.tcard).fired { animation: actFire 700ms ease-out, fun-jelly 700ms ease-out; }
+html.fun .chip.fired { animation: chipFire 700ms ease-out, fun-boing 700ms ease-out; }
+html.fun .card.fired { animation: cardFire 750ms ease-out, fun-hop 700ms; }
+html.fun .fired :is(.n, .tc), html.fun .chip.fired .n { animation: fun-count 650ms ease-out; }
+html.fun .card.fired .chip:not(.fired) .n { animation: none; }
+html.fun .tbtn.fired .ic { animation: fun-dash 600ms ease-out; }
+html.fun .tr.trig.fired .firebtn { animation: fun-boing 650ms ease-out; }
+/* values changing */
+html.fun .rtcard.changed :is(.stepper, .dd, .rtin), html.fun .tr.changed .val :is(input, select), html.fun .tr.changed .sw { animation: valChange 800ms ease-out, fun-nudge 600ms ease-out; }
+html.fun :is(.texts, .tr).located { animation: located 1.4s ease-out, fun-knock 800ms; }
+/* log lines slide in and bump against the edge */
+html.fun .log .row.new { animation: logIn 900ms ease-out, fun-slide 620ms; }
+html.fun .log .row.new .ty { animation: fun-boing 650ms 90ms ease-out backwards; }
+/* things opening */
+html.fun .modal:not([hidden]) { animation: fun-fade 160ms ease-out; }
+html.fun .modal:not([hidden]) .sheet { animation: fun-open 650ms var(--soft); }
+html.fun .actpop { animation: fun-open 600ms var(--soft); transform-origin: 0 40px; }
+html.fun .ddmenu { animation: fun-unroll 520ms var(--soft); transform-origin: 50% 0; }
+html.fun .apop { animation: fun-rise 520ms var(--soft); }
+html.fun .toast:not([hidden]) { animation: fun-toast 620ms var(--soft); }
+html.fun .atile .aacts { transition: opacity 120ms, translate 450ms var(--soft); translate: 0 -8px; }
+html.fun .atile:is(:hover, :focus-within) .aacts { translate: 0 0; }
+html.fun .stage.dragging .drop h2 { animation: fun-bob 700ms ease-in-out infinite alternate; }
+/* .born: put on for a moment, by the script, on what has just appeared; --i staggers a group */
+html.fun .born { animation: fun-in 560ms var(--soft) calc(var(--i, 0) * 32ms) backwards; }
+html.fun :is(.tr:not(.rtcard), .arow, .atile, .card, .rtlabel, .rtgh).born { animation-name: fun-drop; animation-timing-function: ease-out; }
+html.fun .bar .born { animation-name: fun-boing; animation-timing-function: ease-out; } /* already there: no fade */
+html.fun .actpop .arow.born { animation-name: fun-in; animation-timing-function: var(--soft); }
+html.fun .caret.spun::before { animation: fun-spin 560ms var(--soft); }
+/* the winter decorations join in */
+html.fun .wx-bulb { transform-box: fill-box; transform-origin: 50% -30%; animation: wx-tw 2.8s ease-in-out infinite, fun-swing 1.4s ease-in-out infinite alternate; }
+html.fun .wx-hat svg { transform-origin: 40% 85%; animation: fun-hat 6s ease-in-out infinite; }
+}
+@keyframes fun-jelly { 0% { scale: 1; } 14% { scale: .97 .84; } 34% { scale: 1.02 1.1; } 54% { scale: .99 .95; } 74% { scale: 1.005 1.02; } 100% { scale: 1; } }
+@keyframes fun-boing { 0% { scale: 1; } 16% { scale: 1.12 .72; } 36% { scale: .92 1.24; } 56% { scale: 1.06 .92; } 76% { scale: .98 1.04; } 100% { scale: 1; } }
+@keyframes fun-count { 0% { scale: 1; translate: 0 0; } 22% { scale: 1.5; translate: 0 -5px; } 46% { scale: .82; translate: 0 1px; } 68% { scale: 1.12; } 100% { scale: 1; translate: 0 0; } }
+@keyframes fun-dash { 0% { translate: 0 0; } 25% { translate: 5px 0; } 50% { translate: -3px 0; } 75% { translate: 1px 0; } 100% { translate: 0 0; } }
+@keyframes fun-hop { 0% { translate: 0 0; animation-timing-function: ease-out; } 28% { translate: 0 -9px; animation-timing-function: ease-in; } 56% { translate: 0 0; animation-timing-function: ease-out; } 72% { translate: 0 -3px; animation-timing-function: ease-in; } 88%, 100% { translate: 0 0; } }
+@keyframes fun-nudge { 0% { scale: 1; } 25% { scale: 1.05 1.12; } 50% { scale: .98 .94; } 75% { scale: 1.01 1.03; } 100% { scale: 1; } }
+@keyframes fun-knock { 0%, 100% { translate: 0 0; } 18% { translate: -9px 0; } 36% { translate: 0 0; } 54% { translate: -5px 0; } 72% { translate: 0 0; } 86% { translate: -2px 0; } }
+@keyframes fun-slide { 0% { translate: -36px 0; animation-timing-function: ease-in; } 38% { translate: 0 0; animation-timing-function: ease-out; } 56% { translate: -9px 0; animation-timing-function: ease-in; } 74% { translate: 0 0; animation-timing-function: ease-out; } 87% { translate: -3px 0; animation-timing-function: ease-in; } 100% { translate: 0 0; } }
+@keyframes fun-drop { 0% { opacity: 0; translate: 0 -16px; animation-timing-function: ease-in; } 40% { opacity: 1; translate: 0 0; animation-timing-function: ease-out; } 60% { translate: 0 -5px; animation-timing-function: ease-in; } 78% { translate: 0 0; animation-timing-function: ease-out; } 89% { translate: 0 -1.5px; animation-timing-function: ease-in; } 100% { translate: 0 0; } }
+@keyframes fun-fade { from { opacity: 0; } }
+@keyframes fun-in { from { opacity: 0; scale: .8; } }
+@keyframes fun-open { from { opacity: 0; scale: .82; translate: 0 18px; } }
+@keyframes fun-unroll { from { opacity: 0; scale: .92 .4; } }
+@keyframes fun-rise { from { opacity: 0; translate: 0 24px; } }
+@keyframes fun-toast { from { opacity: 0; translate: 0 46px; scale: .8; } }
+@keyframes fun-bob { from { translate: 0 2px; } to { translate: 0 -7px; } }
+@keyframes fun-spin { from { transform: rotate(var(--from, 0deg)); } }
+@keyframes fun-swing { from { rotate: -13deg; } to { rotate: 13deg; } }
+@keyframes fun-hat { 0%, 80%, 100% { rotate: 0deg; } 84% { rotate: -11deg; } 88% { rotate: 9deg; } 92% { rotate: -6deg; } 96% { rotate: 3deg; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -683,6 +755,7 @@ html.winter .bar { padding-top: 20px; }
     <select id="selFit"><option>Contain</option><option>Cover</option><option>Fill</option><option>FitWidth</option><option>FitHeight</option><option>ScaleDown</option><option>None</option><option>Layout</option></select></div>
   <div class="ctl"><label for="selSpeed">Speed</label>
     <select id="selSpeed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+  <button class="tog wxtog" id="funTog" aria-pressed="false" title="Fun animations: bouncy buttons, triggers and popups" aria-label="Fun animations"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2.4"/><path d="M1.5 6.5C3 7 4 9.5 4.4 13.5 5 9.5 7 7.4 9 6.6M1.5 14h13"/></svg></button>
   <button class="tog wxtog" id="wxTog" aria-pressed="true" title="Winter theme: snow, hats and lights" aria-label="Winter theme"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 1.5v13M2.4 4.75l11.2 6.5M2.4 11.25l11.2-6.5"/><path d="M6.3 2.6 8 4.1l1.7-1.5M6.3 13.4 8 11.9l1.7 1.5M2.6 7.1l2.2-.5-.7-2.2M13.4 8.9l-2.2.5.7 2.2M2.6 8.9l2.2.5-.7 2.2M13.4 7.1l-2.2-.5.7-2.2"/></svg></button>
 </header>
 
@@ -898,6 +971,7 @@ const vnow = () => CLK.now();
 const DPR = () => Math.max(2, window.devicePixelRatio || 1);
 function showMsg(t) { const m = $('msg'); m.textContent = t || ''; m.hidden = !t; }
 function toast(t) { const e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => (e.hidden = true), 1800); }
+const born = (els) => { if (window.__fun) window.__fun.born(els); }; // fun animations: bounce in what has just appeared (nothing when they are off)
 const flash = (e, cls = 'fired') => { if (!e) return; e.classList.remove(cls); void e.offsetWidth; e.classList.add(cls); };
 
 async function saveFile(blob, filename) {
@@ -1193,6 +1267,7 @@ function onLoaded() {
   S.t0 = vnow(); S.f0 = S.frame; perfReset();
   $('liveDot').classList.add('live');
   fillSelectors(); bindTree();
+  born([...$('tbtns').children, ...$('tree').querySelectorAll('.tr')]); born($('cards').querySelectorAll('.card'));
   $('dims').hidden = false;
   $('dims').textContent = `${S.artboard} · ${Math.round(r.artboardWidth)}×${Math.round(r.artboardHeight)} · ${S.sm || 'no state machine'}`;
   ['btnClose', 'btnRestart', 'btnRec'].forEach((id) => ($(id).disabled = false));
@@ -1641,7 +1716,9 @@ function openActions(path, btn) {
   document.body.appendChild(ACT.el);
   document.addEventListener('mousedown', actOutside, true);
   ACT.top = null;
+  ACT.seen = new WeakSet(); ACT.shown = false; // the popup bounces in as a whole; after that, only what is added
   renderActions();
+  ACT.shown = true;
   placeActions(true);
 }
 // to the right of the data panel, so the panel stays visible, at a fixed spot: its top a little over a fifth of the way down the
@@ -1856,6 +1933,8 @@ function renderActions() {
   placeActions();
 }
 // the blocks of one action list: each with its actions, + Add action, and Loop (× times, 0 = forever) or Continue
+// fun animations: the popup is drawn again on every edit, so only a step or action not drawn before in it bounces in
+function bornItem(o, e) { if (ACT.seen && !ACT.seen.has(o)) { ACT.seen.add(o); if (ACT.shown) queueMicrotask(() => born([e])); } } // once it is on the page
 function blocksView(k, blocks, ctx, pre) {
   const wrap = el('div', 'ablks'); wrap.dataset.k = k;
   const changed = () => updateActUI();
@@ -1893,9 +1972,9 @@ function blocksView(k, blocks, ctx, pre) {
     bx.appendChild(bh);
     const al = el('div', 'alist');
     if (!blk.acts.length) al.appendChild(el('div', 'aempty', blocks.length > 1 ? 'Empty: this fire does nothing. Add an action with +' : 'No actions yet. Add one with +'));
-    blk.acts.forEach((a, i) => al.appendChild(actionRow(a, i, blk.acts, ctx, changed)));
+    blk.acts.forEach((a, i) => { const r = actionRow(a, i, blk.acts, ctx, changed); al.appendChild(r); if (ACT.seen && ACT.seen.has(blk)) bornItem(a, r); else if (ACT.seen) ACT.seen.add(a); });
     bx.appendChild(al);
-    wrap.appendChild(bx);
+    wrap.appendChild(bx); bornItem(blk, bx);
   });
   const addB = el('button', 'addact', '+ Add step'); addB.title = 'Add a step below: the step above it switches to continue, so the fire after it runs this one';
   addB.onclick = () => { blocks.push(newBlock()); fixBlocks(blocks); updateActUI(); renderActions(); };
@@ -2072,8 +2151,8 @@ function setCardView(v) {
   // the thumbnails change size: redraw each at its new size
   requestAnimationFrame(() => { for (const c of S.cards) if (c.tr) { try { c.tr.resizeDrawingSurfaceToCanvas(DPR()); } catch (e) {} } });
 }
-$('nList').onclick = () => setCardView('list');
-$('nGrid').onclick = () => setCardView('grid');
+$('nList').onclick = () => { setCardView('list'); born($('cards').querySelectorAll('.card')); };
+$('nGrid').onclick = () => { setCardView('grid'); born($('cards').querySelectorAll('.card')); };
 function setQa(on) { ['tgQa', 'tgQa2'].forEach((id) => setPressed($(id), on)); logBox.classList.toggle('hide-qa', !on); $('vScroll').classList.toggle('hide-qa', !on); $('cards').classList.toggle('hide-qa', !on); }
 $('tgQa').onclick = () => setQa($('tgQa').getAttribute('aria-pressed') !== 'true');
 $('tgQa2').onclick = () => setQa($('tgQa2').getAttribute('aria-pressed') !== 'true');
@@ -2096,6 +2175,13 @@ function orderedKids(n) {
     : c.kind === 'trigger' ? (n === S.mainNode && c.origin === 'runtime' ? -1 : 3) : 4;
   return n.children.map((c, i) => [c, i]).sort((a, b) => (rank(a[0]) - rank(b[0])) || ((b[0] === S.mainNode) - (a[0] === S.mainNode)) || (a[1] - b[1])).map((x) => x[0]);
 }
+// fun animations: after a branch opens or closes, spin its arrow and drop in the rows it revealed
+function bornTree(path) {
+  if (!window.__fun || !window.__fun.on()) return;
+  const row = S.vmRows.get(path), car = row && row.querySelector('.caret');
+  if (car) { car.style.setProperty('--from', S.collapsed.has(path) ? '90deg' : '0deg'); car.classList.add('spun'); setTimeout(() => car.classList.remove('spun'), 700); }
+  if (!S.collapsed.has(path)) born([...$('tree').querySelectorAll('.tr[data-path]')].filter((r) => r.dataset.path.startsWith(path + '/')));
+}
 function renderTree() {
   closeEnumMenu();
   const box = $('tree'); box.innerHTML = ''; S.vmRows.clear();
@@ -2113,7 +2199,7 @@ function renderTree() {
     if (n.vmName && n.vmName !== n.name) nm.appendChild(el('span', 'vmt', n.vmName));
     const c = countKids(n);
     row.append(nm, el('span', 'sum2', c.v + ' val' + (c.t ? ' · ' + c.t + ' trig' : '')));
-    car.onclick = () => { S.collapsed.has(n.path) ? S.collapsed.delete(n.path) : S.collapsed.add(n.path); renderTree(); applyFilter(); };
+    car.onclick = () => { S.collapsed.has(n.path) ? S.collapsed.delete(n.path) : S.collapsed.add(n.path); renderTree(); applyFilter(); bornTree(n.path); };
     row.ondblclick = (e) => { if (e.target !== k) car.onclick(); };
     box.appendChild(row); S.vmRows.set(n.path, row);
     if (exp) addKids(n);
@@ -2381,7 +2467,7 @@ function applyFilter() {
   rows.forEach((r) => { const p = r.dataset.path; r.hidden = !hit.some((h) => h === p || h.startsWith(p + '/') || p.startsWith(h + '/')); });
 }
 $('filter').addEventListener('input', applyFilter);
-$('btnExpand').onclick = () => { S.collapsed.clear(); renderTree(); applyFilter(); };
+$('btnExpand').onclick = () => { S.collapsed.clear(); renderTree(); applyFilter(); born($('tree').querySelectorAll('.tr')); };
 $('btnCollapse').onclick = () => { S.vmNodes.forEach((n) => S.collapsed.add(n.path)); renderTree(); applyFilter(); };
 
 // Show a property in the data tree: open its parents, clear a filter that hides it, scroll to it, highlight it.
@@ -2666,8 +2752,8 @@ const setSort = (by) => { S.assetSort = by; setPressed($('aSortName'), by === 'n
 $('aSortType').onclick = () => setSort('type');
 $('aSortName').onclick = () => setSort('name');
 $('aSortSize').onclick = () => setSort('size');
-$('aList').onclick = () => { S.assetView = 'list'; setPressed($('aList'), true); setPressed($('aGrid'), false); renderAssets(); };
-$('aGrid').onclick = () => { S.assetView = 'grid'; setPressed($('aList'), false); setPressed($('aGrid'), true); renderAssets(); };
+$('aList').onclick = () => { S.assetView = 'list'; setPressed($('aList'), true); setPressed($('aGrid'), false); renderAssets(); born($('assetsBody').querySelectorAll('[data-key]')); };
+$('aGrid').onclick = () => { S.assetView = 'grid'; setPressed($('aList'), false); setPressed($('aGrid'), true); renderAssets(); born($('assetsBody').querySelectorAll('[data-key]')); };
 
 /* ======================= file size breakdown ======================= */
 // What the .riv's bytes are: every object is counted under its type's group (keyframes, state machines,
@@ -3284,6 +3370,40 @@ window.addEventListener('drop', (e) => {
 })();
 
 if (!RT) showMsg('The Rive runtime did not load from unpkg.com. Check the network and reload.');
+})();
+</script>
+<script>
+/* Fun animations: a class on the page that turns on the bouncy styles (html.fun in the style sheet). Off by default; the
+   button beside the snowflake switches it and the page remembers. It never touches the player, the .riv or the runtime. */
+(function () {
+  const KEY = 'rivinator.fun', root = document.documentElement, btn = document.getElementById('funTog');
+  const calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  let on = false;
+  try { on = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  function born(els) {
+    if (!on || calm.matches) return;
+    const list = [...els].filter((e) => e.offsetParent !== null);
+    list.forEach((e, i) => { e.style.setProperty('--i', Math.min(i, 16)); e.classList.remove('born'); });
+    if (list.length) void list[0].offsetWidth;
+    list.forEach((e) => e.classList.add('born'));
+    setTimeout(() => list.forEach((e) => { e.classList.remove('born'); e.style.removeProperty('--i'); }), 1300);
+  }
+  window.__fun = { on: () => on, born };
+  function apply() {
+    root.classList.toggle('fun', on);
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', String(on));
+    btn.title = 'Fun animations: bouncy buttons, triggers and popups' + (calm.matches ? ' (paused: your system asks for reduced motion)' : '');
+  }
+  if (btn) btn.addEventListener('click', () => {
+    on = !on; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+    // flashes that already played keep their class: clear it, or switching would play them all again
+    for (const c of ['fired', 'changed', 'located', 'new', 'born']) document.querySelectorAll('.' + c).forEach((e) => e.classList.remove(c));
+    apply();
+    born(document.querySelectorAll('.bar .btn, .bar select, .bar .tog')); // a wave through the top bar says it is on
+  });
+  if (calm.addEventListener) calm.addEventListener('change', apply);
+  apply();
 })();
 </script>
 <script>
