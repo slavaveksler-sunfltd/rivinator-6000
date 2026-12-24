@@ -660,86 +660,39 @@ html.winter .bar { padding-top: 20px; }
 .actpop .arow .rm:hover { background: var(--err-soft); color: var(--err); }
 .actpop .abar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .actpop .abar .spacer { flex: 1; }
-/* Fun animations (the ball button in the top bar, off by default): everything here sits under html.fun, so off means the page as it was.
-   They use the separate scale / translate / rotate properties, so no element's own transform is touched. The asset preview only
-   moves, never scales: its image is measured on screen. The script (Fun animations, near the end) scales the boxes under the cursor. */
-.fun-sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 90; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) {
-html.fun { --soft: cubic-bezier(.34, 1.7, .64, 1); --jelly: cubic-bezier(.3, 2.2, .5, 1); }
-@supports (transition-timing-function: linear(0, 1)) { html.fun {
-  --soft: linear(0, .108, .364, .668, .944, 1.144, 1.251, 1.274, 1.233, 1.158, 1.074, 1.002, .952, .928, .926, .94, .961, .984, 1.003, 1.015, 1.02, 1.02, 1.015, 1.009, 1.003, .998, .995, .994, .995, .996, 1);
-  --jelly: linear(0, .124, .427, .794, 1.122, 1.342, 1.428, 1.391, 1.27, 1.114, .968, .865, .819, .827, .874, .94, 1.004, 1.052, 1.076, 1.076, 1.058, 1.031, 1.002, .98, .968, .967, .973, .985, .997, 1.007, 1.013, 1.014, 1.012, 1.007, 1.002, .998, 1); } }
-/* buttons: grow a little under the pointer, squash when pressed, spring back */
-html.fun :is(.btn, .tog, .recbtn, .icbtn, .firebtn, .actbtn, .chip, .cam, .swatch, .stp, .aplay, .bico, .rm, .dice, .pick, .x, .aacts button, .sw, .caret, .bar select) { transition: scale 550ms var(--jelly), rotate 550ms var(--jelly); }
-html.fun :is(.dd, .ddopt, .addact, .strip button, .val input, .val select, .tline input, .tline select) { transition: scale 550ms var(--jelly); }
-html.fun :is(.btn, .recbtn, .firebtn, .chip, .aacts button, .pick, .bar select, .seg .tog):hover:not(:disabled) { scale: 1.16; }
-html.fun :is(.tog, .icbtn, .actbtn, .cam, .swatch, .bico, .stp, .aplay, .sw, .caret):hover:not(:disabled) { scale: 1.28; }
-html.fun :is(.btn, .tog, .icbtn, .recbtn, .cam, .swatch):hover:not(:disabled) { rotate: -4deg; }
-html.fun :is(.seg .tog, .chip, .actbtn):hover { position: relative; z-index: 3; }
-html.fun :is(.dd, .addact, .ddopt, .strip button):hover:not(:disabled) { scale: 1.05; }
-html.fun :is(.val input, .val select, .tline input, .tline select):hover:not(:disabled) { scale: 1.06; }
-html.fun :is(.actpop .rm, .actpop .x):hover { scale: 1.5; rotate: 180deg; }
-html.fun .actpop .dice:hover { scale: 1.3; rotate: 200deg; }
-html.fun :is(.btn, .tog, .recbtn, .icbtn, .firebtn, .actbtn, .chip, .cam, .swatch, .stp, .aplay, .bico, .rm, .dice, .pick, .x, .aacts button, .sw, .caret):active:not(:disabled) { scale: .6; filter: brightness(1.35); transition-duration: 60ms; transition-timing-function: ease-out; }
-html.fun :is(.dd, .ddopt, .addact, .strip button):active:not(:disabled) { scale: .88; transition-duration: 60ms; transition-timing-function: ease-out; }
-html.fun :is(.tbtn, .tcard, .activate):active:not(:disabled) { filter: brightness(1.25); }
-/* boxes grow past their list's edge: clip them there instead of showing a sideways scrollbar */
-html.fun :is(#vScroll, #cards, #assetsBody, #textsBody) { overflow-x: hidden; }
-html.fun :is(#tree .nm, .log .row .p, .tline .tl, .abody.list .ainfo) { transform-origin: 0 50%; }
-html.fun .sw::after { transition: transform 550ms var(--soft); }
-/* triggers firing: the same flash, plus a jelly squash; counts and play icons jump */
-html.fun :is(.tbtn, .activate, .tr.rtcard.tcard).fired { animation: actFire 700ms ease-out, fun-jelly 700ms ease-out; }
-html.fun .chip.fired { animation: chipFire 700ms ease-out, fun-boing 700ms ease-out; }
-html.fun .card.fired { animation: cardFire 750ms ease-out, fun-hop 700ms; }
-html.fun .fired :is(.n, .tc), html.fun .chip.fired .n { animation: fun-count 650ms ease-out; }
-html.fun .card.fired .chip:not(.fired) .n { animation: none; }
-html.fun .tbtn.fired .ic { animation: fun-dash 600ms ease-out; }
-html.fun .tr.trig.fired .firebtn { animation: fun-boing 650ms ease-out; }
-/* values changing */
-html.fun .rtcard.changed :is(.stepper, .dd, .rtin), html.fun .tr.changed .val :is(input, select), html.fun .tr.changed .sw { animation: valChange 800ms ease-out, fun-nudge 600ms ease-out; }
-html.fun :is(.texts, .tr).located { animation: located 1.4s ease-out, fun-knock 800ms; }
-/* log lines slide in and bump against the edge */
-html.fun .log .row.new { animation: logIn 900ms ease-out, fun-slide 620ms; }
-html.fun .log .row.new .ty { animation: fun-boing 650ms 90ms ease-out backwards; }
+/* Motion: short and small, no bounce. It uses the separate scale / translate properties, so no element's own transform is touched.
+   Cards and the asset preview only move, never scale: their canvases and images are measured on screen. */
+:root { --out: cubic-bezier(.2, .8, .2, 1); }
+/* buttons: colors fade, a press gives a little */
+:is(.btn, .tog, .recbtn, .icbtn, .firebtn, .actbtn, .chip, .cam, .swatch, .stp, .aacts button, .bico, .rm, .dice, .pick, .x, .sw, .tbtn, .tcard, .activate, .dd, .ddopt, .addact) { transition: background-color 140ms, border-color 140ms, color 140ms, scale 160ms var(--out); }
+:is(.btn, .tog, .recbtn, .icbtn, .firebtn, .actbtn, .chip, .cam, .swatch, .stp, .aacts button, .bico, .rm, .dice, .pick, .x, .sw):active:not(:disabled) { scale: .95; transition-duration: 60ms; }
+:is(.tbtn, .tcard, .activate, .dd, .addact):active:not(:disabled) { scale: .985; transition-duration: 60ms; }
+.card, .atile { transition: border-color 160ms, box-shadow 160ms; }
+.card:hover, .atile:hover { border-color: color-mix(in srgb, var(--muted) 55%, var(--line)); box-shadow: 0 3px 12px rgba(0, 0, 0, .14); }
+.sw::after { transition: transform 200ms var(--out), background-color 160ms; }
+.caret::before { transition: transform 180ms var(--out); }
+.atile .aacts { transition: opacity 140ms, translate 180ms var(--out); translate: 0 -3px; }
+.atile:is(:hover, :focus-within) .aacts { translate: 0 0; }
+/* a trigger fires: its count ticks up; the play arrow steps forward */
+:is(.tbtn, .activate, .chip).fired .n, .tr.fired .tc { animation: tick 360ms var(--out); }
+.tbtn.fired .ic { animation: nudge 360ms var(--out); }
+.log .row.new { animation: logIn 900ms ease-out, slideIn 240ms var(--out); }
 /* things opening */
-html.fun .modal:not([hidden]) { animation: fun-fade 160ms ease-out; }
-html.fun .modal:not([hidden]) .sheet { animation: fun-open 650ms var(--soft); }
-html.fun .actpop { animation: fun-open 600ms var(--soft); transform-origin: 0 40px; }
-html.fun .ddmenu { animation: fun-unroll 520ms var(--soft); transform-origin: 50% 0; }
-html.fun .apop { animation: fun-rise 520ms var(--soft); }
-html.fun .toast:not([hidden]) { animation: fun-toast 620ms var(--soft); }
-html.fun .atile .aacts { transition: opacity 120ms, translate 450ms var(--soft); translate: 0 -8px; }
-html.fun .atile:is(:hover, :focus-within) .aacts { translate: 0 0; }
-html.fun .stage.dragging .drop h2 { animation: fun-bob 700ms ease-in-out infinite alternate; }
-/* .born: put on for a moment, by the script, on what has just appeared; --i staggers a group */
-html.fun .born { animation: fun-in 560ms var(--soft) calc(var(--i, 0) * 32ms) backwards; }
-html.fun :is(.tr:not(.rtcard), .arow, .atile, .card, .rtlabel, .rtgh).born { animation-name: fun-drop; animation-timing-function: ease-out; }
-html.fun .bar .born { animation-name: fun-boing; animation-timing-function: ease-out; } /* already there: no fade */
-html.fun .actpop .arow.born { animation-name: fun-in; animation-timing-function: var(--soft); }
-html.fun .caret.spun::before { animation: fun-spin 560ms var(--soft); }
-/* the winter decorations join in */
-html.fun .wx-bulb { transform-box: fill-box; transform-origin: 50% -30%; animation: wx-tw 2.8s ease-in-out infinite, fun-swing 1.4s ease-in-out infinite alternate; }
-html.fun .wx-hat svg { transform-origin: 40% 85%; animation: fun-hat 6s ease-in-out infinite; }
-}
-@keyframes fun-jelly { 14% { scale: .94 .7; } 34% { scale: 1.05 1.22; } 54% { scale: .97 .9; } 74% { scale: 1.02 1.06; } }
-@keyframes fun-boing { 16% { scale: 1.25 .55; } 36% { scale: .82 1.4; } 56% { scale: 1.12 .84; } 76% { scale: .95 1.08; } }
-@keyframes fun-count { 22% { scale: 2; translate: 0 -9px; rotate: -14deg; } 46% { scale: .7; translate: 0 2px; rotate: 8deg; } 68% { scale: 1.25; rotate: -3deg; } }
-@keyframes fun-dash { 0% { translate: 0 0; } 25% { translate: 5px 0; } 50% { translate: -3px 0; } 75% { translate: 1px 0; } 100% { translate: 0 0; } }
-@keyframes fun-hop { 0% { translate: 0 0; animation-timing-function: ease-out; } 28% { translate: 0 -20px; rotate: -2deg; animation-timing-function: ease-in; } 56% { translate: 0 0; animation-timing-function: ease-out; } 72% { translate: 0 -7px; rotate: 1deg; animation-timing-function: ease-in; } 88%, 100% { translate: 0 0; } }
-@keyframes fun-nudge { 25% { scale: 1.1 1.25; } 50% { scale: .95 .88; } 75% { scale: 1.03 1.06; } }
-@keyframes fun-knock { 0%, 100% { translate: 0 0; } 18% { translate: -9px 0; } 36% { translate: 0 0; } 54% { translate: -5px 0; } 72% { translate: 0 0; } 86% { translate: -2px 0; } }
-@keyframes fun-slide { 0% { translate: -36px 0; animation-timing-function: ease-in; } 38% { translate: 0 0; animation-timing-function: ease-out; } 56% { translate: -9px 0; animation-timing-function: ease-in; } 74% { translate: 0 0; animation-timing-function: ease-out; } 87% { translate: -3px 0; animation-timing-function: ease-in; } 100% { translate: 0 0; } }
-@keyframes fun-drop { 0% { opacity: 0; translate: 0 -16px; animation-timing-function: ease-in; } 40% { opacity: 1; translate: 0 0; animation-timing-function: ease-out; } 60% { translate: 0 -5px; animation-timing-function: ease-in; } 78% { translate: 0 0; animation-timing-function: ease-out; } 89% { translate: 0 -1.5px; animation-timing-function: ease-in; } 100% { translate: 0 0; } }
-@keyframes fun-fade { from { opacity: 0; } }
-@keyframes fun-in { from { opacity: 0; scale: .8; } }
-@keyframes fun-open { from { opacity: 0; scale: .82; translate: 0 18px; } }
-@keyframes fun-unroll { from { opacity: 0; scale: .92 .4; } }
-@keyframes fun-rise { from { opacity: 0; translate: 0 24px; } }
-@keyframes fun-toast { from { opacity: 0; translate: 0 46px; scale: .8; } }
-@keyframes fun-bob { from { translate: 0 2px; } to { translate: 0 -7px; } }
-@keyframes fun-spin { from { transform: rotate(var(--from, 0deg)); } }
-@keyframes fun-swing { from { rotate: -13deg; } to { rotate: 13deg; } }
-@keyframes fun-hat { 0%, 80%, 100% { rotate: 0deg; } 84% { rotate: -11deg; } 88% { rotate: 9deg; } 92% { rotate: -6deg; } 96% { rotate: 3deg; } }
+.modal:not([hidden]) { animation: fadeIn 140ms ease-out; }
+.modal:not([hidden]) .sheet, .actpop { animation: rise 200ms var(--out); }
+.ddmenu { animation: drop 150ms var(--out); }
+.apop { animation: rise 160ms var(--out); }
+.toast:not([hidden]) { animation: rise 200ms var(--out); }
+/* .appear: put on for a moment, by the script, on what has just been revealed; --i staggers a group */
+.appear { animation: drop 220ms var(--out) calc(var(--i, 0) * 14ms) backwards; }
+.caret.turn::before { animation: turn 180ms var(--out); }
+@keyframes tick { 35% { scale: 1.22; } }
+@keyframes nudge { 35% { translate: 3px 0; } }
+@keyframes slideIn { from { translate: -10px 0; } }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; translate: 0 8px; } }
+@keyframes drop { from { opacity: 0; translate: 0 -5px; } }
+@keyframes turn { from { transform: rotate(var(--from, 0deg)); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -763,7 +716,6 @@ html.fun .wx-hat svg { transform-origin: 40% 85%; animation: fun-hat 6s ease-in-
     <select id="selFit"><option>Contain</option><option>Cover</option><option>Fill</option><option>FitWidth</option><option>FitHeight</option><option>ScaleDown</option><option>None</option><option>Layout</option></select></div>
   <div class="ctl"><label for="selSpeed">Speed</label>
     <select id="selSpeed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
-  <button class="tog wxtog" id="funTog" aria-pressed="false" title="Fun animations: everything bounces, clicks burst with light" aria-label="Fun animations"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2.4"/><path d="M1.5 6.5C3 7 4 9.5 4.4 13.5 5 9.5 7 7.4 9 6.6M1.5 14h13"/></svg></button>
   <button class="tog wxtog" id="wxTog" aria-pressed="true" title="Winter theme: snow, hats and lights" aria-label="Winter theme"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 1.5v13M2.4 4.75l11.2 6.5M2.4 11.25l11.2-6.5"/><path d="M6.3 2.6 8 4.1l1.7-1.5M6.3 13.4 8 11.9l1.7 1.5M2.6 7.1l2.2-.5-.7-2.2M13.4 8.9l-2.2.5.7 2.2M2.6 8.9l2.2.5-.7 2.2M13.4 7.1l-2.2-.5.7-2.2"/></svg></button>
 </header>
 
@@ -979,7 +931,12 @@ const vnow = () => CLK.now();
 const DPR = () => Math.max(2, window.devicePixelRatio || 1);
 function showMsg(t) { const m = $('msg'); m.textContent = t || ''; m.hidden = !t; }
 function toast(t) { const e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => (e.hidden = true), 1800); }
-const born = (els) => { if (window.__fun) window.__fun.born(els); }; // fun animations: bounce in what has just appeared (nothing when they are off)
+// ease in, one after another, what a click has just revealed
+const appear = (els) => {
+  const list = [...els].filter((e) => !e.hidden);
+  list.forEach((e, i) => { e.style.setProperty('--i', Math.min(i, 12)); e.classList.add('appear'); });
+  setTimeout(() => list.forEach((e) => { e.classList.remove('appear'); e.style.removeProperty('--i'); }), 450);
+};
 const flash = (e, cls = 'fired') => { if (!e) return; e.classList.remove(cls); void e.offsetWidth; e.classList.add(cls); };
 
 async function saveFile(blob, filename) {
@@ -1275,7 +1232,6 @@ function onLoaded() {
   S.t0 = vnow(); S.f0 = S.frame; perfReset();
   $('liveDot').classList.add('live');
   fillSelectors(); bindTree();
-  born([...$('tbtns').children, ...$('tree').querySelectorAll('.tr')]); born($('cards').querySelectorAll('.card'));
   $('dims').hidden = false;
   $('dims').textContent = `${S.artboard} · ${Math.round(r.artboardWidth)}×${Math.round(r.artboardHeight)} · ${S.sm || 'no state machine'}`;
   ['btnClose', 'btnRestart', 'btnRec'].forEach((id) => ($(id).disabled = false));
@@ -1724,7 +1680,7 @@ function openActions(path, btn) {
   document.body.appendChild(ACT.el);
   document.addEventListener('mousedown', actOutside, true);
   ACT.top = null;
-  ACT.seen = new WeakSet(); ACT.shown = false; // the popup bounces in as a whole; after that, only what is added
+  ACT.seen = new WeakSet(); ACT.shown = false; // it opens as a whole; after that only what is added eases in
   renderActions();
   ACT.shown = true;
   placeActions(true);
@@ -1941,8 +1897,8 @@ function renderActions() {
   placeActions();
 }
 // the blocks of one action list: each with its actions, + Add action, and Loop (× times, 0 = forever) or Continue
-// fun animations: the popup is drawn again on every edit, so only a step or action not drawn before in it bounces in
-function bornItem(o, e) { if (ACT.seen && !ACT.seen.has(o)) { ACT.seen.add(o); if (ACT.shown) queueMicrotask(() => born([e])); } } // once it is on the page
+// the popup is drawn again on every edit, so only a step or action it has not shown yet eases in
+function easeNew(o, e) { if (!ACT.seen || ACT.seen.has(o)) return false; ACT.seen.add(o); if (ACT.shown) appear([e]); return true; }
 function blocksView(k, blocks, ctx, pre) {
   const wrap = el('div', 'ablks'); wrap.dataset.k = k;
   const changed = () => updateActUI();
@@ -1980,9 +1936,10 @@ function blocksView(k, blocks, ctx, pre) {
     bx.appendChild(bh);
     const al = el('div', 'alist');
     if (!blk.acts.length) al.appendChild(el('div', 'aempty', blocks.length > 1 ? 'Empty: this fire does nothing. Add an action with +' : 'No actions yet. Add one with +'));
-    blk.acts.forEach((a, i) => { const r = actionRow(a, i, blk.acts, ctx, changed); al.appendChild(r); if (ACT.seen && ACT.seen.has(blk)) bornItem(a, r); else if (ACT.seen) ACT.seen.add(a); });
+    const fresh = easeNew(blk, bx);
+    blk.acts.forEach((a, i) => { const r = actionRow(a, i, blk.acts, ctx, changed); al.appendChild(r); if (fresh) ACT.seen.add(a); else easeNew(a, r); });
     bx.appendChild(al);
-    wrap.appendChild(bx); bornItem(blk, bx);
+    wrap.appendChild(bx);
   });
   const addB = el('button', 'addact', '+ Add step'); addB.title = 'Add a step below: the step above it switches to continue, so the fire after it runs this one';
   addB.onclick = () => { blocks.push(newBlock()); fixBlocks(blocks); updateActUI(); renderActions(); };
@@ -2159,8 +2116,8 @@ function setCardView(v) {
   // the thumbnails change size: redraw each at its new size
   requestAnimationFrame(() => { for (const c of S.cards) if (c.tr) { try { c.tr.resizeDrawingSurfaceToCanvas(DPR()); } catch (e) {} } });
 }
-$('nList').onclick = () => { setCardView('list'); born($('cards').querySelectorAll('.card')); };
-$('nGrid').onclick = () => { setCardView('grid'); born($('cards').querySelectorAll('.card')); };
+$('nList').onclick = () => { setCardView('list'); appear($('cards').querySelectorAll('.card')); };
+$('nGrid').onclick = () => { setCardView('grid'); appear($('cards').querySelectorAll('.card')); };
 function setQa(on) { ['tgQa', 'tgQa2'].forEach((id) => setPressed($(id), on)); logBox.classList.toggle('hide-qa', !on); $('vScroll').classList.toggle('hide-qa', !on); $('cards').classList.toggle('hide-qa', !on); }
 $('tgQa').onclick = () => setQa($('tgQa').getAttribute('aria-pressed') !== 'true');
 $('tgQa2').onclick = () => setQa($('tgQa2').getAttribute('aria-pressed') !== 'true');
@@ -2183,12 +2140,11 @@ function orderedKids(n) {
     : c.kind === 'trigger' ? (n === S.mainNode && c.origin === 'runtime' ? -1 : 3) : 4;
   return n.children.map((c, i) => [c, i]).sort((a, b) => (rank(a[0]) - rank(b[0])) || ((b[0] === S.mainNode) - (a[0] === S.mainNode)) || (a[1] - b[1])).map((x) => x[0]);
 }
-// fun animations: after a branch opens or closes, spin its arrow and drop in the rows it revealed
-function bornTree(path) {
-  if (!window.__fun || !window.__fun.on()) return;
-  const row = S.vmRows.get(path), car = row && row.querySelector('.caret');
-  if (car) { car.style.setProperty('--from', S.collapsed.has(path) ? '90deg' : '0deg'); car.classList.add('spun'); setTimeout(() => car.classList.remove('spun'), 700); }
-  if (!S.collapsed.has(path)) born([...$('tree').querySelectorAll('.tr[data-path]')].filter((r) => r.dataset.path.startsWith(path + '/')));
+// the tree is drawn again when a branch opens or closes: turn its arrow and ease in the rows it revealed
+function turnBranch(path) {
+  const row = S.vmRows.get(path), car = row && row.querySelector('.caret'), shut = S.collapsed.has(path);
+  if (car) { car.style.setProperty('--from', shut ? '90deg' : '0deg'); car.classList.add('turn'); setTimeout(() => car.classList.remove('turn'), 250); }
+  if (!shut) appear([...$('tree').querySelectorAll('.tr[data-path]')].filter((r) => r.dataset.path.startsWith(path + '/')));
 }
 function renderTree() {
   closeEnumMenu();
@@ -2207,7 +2163,7 @@ function renderTree() {
     if (n.vmName && n.vmName !== n.name) nm.appendChild(el('span', 'vmt', n.vmName));
     const c = countKids(n);
     row.append(nm, el('span', 'sum2', c.v + ' val' + (c.t ? ' · ' + c.t + ' trig' : '')));
-    car.onclick = () => { S.collapsed.has(n.path) ? S.collapsed.delete(n.path) : S.collapsed.add(n.path); renderTree(); applyFilter(); bornTree(n.path); };
+    car.onclick = () => { S.collapsed.has(n.path) ? S.collapsed.delete(n.path) : S.collapsed.add(n.path); renderTree(); applyFilter(); turnBranch(n.path); };
     row.ondblclick = (e) => { if (e.target !== k) car.onclick(); };
     box.appendChild(row); S.vmRows.set(n.path, row);
     if (exp) addKids(n);
@@ -2475,7 +2431,7 @@ function applyFilter() {
   rows.forEach((r) => { const p = r.dataset.path; r.hidden = !hit.some((h) => h === p || h.startsWith(p + '/') || p.startsWith(h + '/')); });
 }
 $('filter').addEventListener('input', applyFilter);
-$('btnExpand').onclick = () => { S.collapsed.clear(); renderTree(); applyFilter(); born($('tree').querySelectorAll('.tr')); };
+$('btnExpand').onclick = () => { S.collapsed.clear(); renderTree(); applyFilter(); };
 $('btnCollapse').onclick = () => { S.vmNodes.forEach((n) => S.collapsed.add(n.path)); renderTree(); applyFilter(); };
 
 // Show a property in the data tree: open its parents, clear a filter that hides it, scroll to it, highlight it.
@@ -2760,8 +2716,8 @@ const setSort = (by) => { S.assetSort = by; setPressed($('aSortName'), by === 'n
 $('aSortType').onclick = () => setSort('type');
 $('aSortName').onclick = () => setSort('name');
 $('aSortSize').onclick = () => setSort('size');
-$('aList').onclick = () => { S.assetView = 'list'; setPressed($('aList'), true); setPressed($('aGrid'), false); renderAssets(); born($('assetsBody').querySelectorAll('[data-key]')); };
-$('aGrid').onclick = () => { S.assetView = 'grid'; setPressed($('aList'), false); setPressed($('aGrid'), true); renderAssets(); born($('assetsBody').querySelectorAll('[data-key]')); };
+$('aList').onclick = () => { S.assetView = 'list'; setPressed($('aList'), true); setPressed($('aGrid'), false); renderAssets(); appear($('assetsBody').querySelectorAll('[data-key]')); };
+$('aGrid').onclick = () => { S.assetView = 'grid'; setPressed($('aList'), false); setPressed($('aGrid'), true); renderAssets(); appear($('assetsBody').querySelectorAll('[data-key]')); };
 
 /* ======================= file size breakdown ======================= */
 // What the .riv's bytes are: every object is counted under its type's group (keyframes, state machines,
@@ -3381,251 +3337,6 @@ if (!RT) showMsg('The Rive runtime did not load from unpkg.com. Check the networ
 })();
 </script>
 <script>
-/* Fun animations: a class on the page that turns on the bouncy styles (html.fun in the style sheet). Off by default; the
-   button beside the snowflake switches it and the page remembers. It never touches the player, the .riv or the runtime. */
-(function () {
-  const KEY = 'rivinator.fun', root = document.documentElement, btn = document.getElementById('funTog');
-  const calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  let on = false;
-  try { on = localStorage.getItem(KEY) === '1'; } catch (e) {}
-  function born(els) {
-    if (!on || calm.matches) return;
-    const list = [...els].filter((e) => e.offsetParent !== null);
-    list.forEach((e, i) => { e.style.setProperty('--i', Math.min(i, 16)); e.classList.remove('born'); });
-    if (list.length) void list[0].offsetWidth;
-    list.forEach((e) => e.classList.add('born'));
-    setTimeout(() => list.forEach((e) => { e.classList.remove('born'); e.style.removeProperty('--i'); }), 1300);
-  }
-
-  /* ---- boxes and light: everything below runs only while the button is on, on the real requestAnimationFrame ---- */
-  const raf = window.__realRAF || window.requestAnimationFrame.bind(window);
-  const recBtn = document.getElementById('btnRec'), recSrc = document.getElementById('recSrc');
-  // still while the tab itself is being recorded
-  const live = () => on && !calm.matches && !(recBtn && recBtn.classList.contains('on') && recSrc && recSrc.value === 'tab');
-
-  /* Boxes: each is on a loose spring (size, position, tilt). It swells as the cursor comes near, dips when pressed, and a click
-     sends out a shock wave that shoves its neighbours. k: how much it swells; cap: at most this many px on each side; R: how near
-     the cursor has to be; push: how far a click shoves it. k 0: shoved only (the style sheet scales it on hover). */
-  const KINDS = [
-    ['.card', { k: .2, cap: 15, R: 190, push: 20 }],
-    ['.rtcard, .tbtn, .activate, .atile, .langcard', { k: .22, cap: 14, R: 150, push: 18 }],
-    ['#tree .tr:not(.rtcard) .nm, .log .row .p, .tline .tl, .abody.list .ainfo', { k: .24, cap: 24, R: 75, push: 10, left: true }],
-    ['.abody.list .athumb', { k: .5, cap: 12, R: 80, push: 8 }],
-    ['.actpop .ablk', { k: .06, cap: 9, R: 90, push: 8 }],
-    ['.panel', { k: .03, cap: 6, R: 1, push: 7, flat: true }],
-    ['.bar .btn, .bar .tog, .bar h1, .bar .logo, .bar select, .wbar .tog, .wbar h2, .toprow .icbtn', { k: 0, cap: 0, R: 1, push: 16 }],
-  ];
-  const ALL = KINDS.map((k) => k[0]).join(', '), W2 = 190, DAMP = 8.5, OM = Math.sqrt(W2);
-  const st = new WeakMap(), moving = new Set();
-  let boxes = [], scanAt = 0, mx = -1e4, my = -1e4, over = null, held = null, running = false, last = 0;
-  const get = (e) => { let b = st.get(e); if (!b) { b = { e, s: 1, vs: 0, x: 0, vx: 0, y: 0, vy: 0, r: 0, vr: 0, to: 1, hits: [] }; st.set(e, b); } return b; };
-  function scan(now) {
-    const was = boxes; scanAt = now; boxes = [];
-    const clips = new Map();
-    for (const [q, K] of KINDS) for (const e of document.querySelectorAll(q)) {
-      const r = e.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
-      const c = e.closest('.vscroll, .cards, .abody, .log, .tbody');
-      if (c) { let q2 = clips.get(c); if (!q2) clips.set(c, q2 = c.getBoundingClientRect()); if (r.bottom < q2.top || r.top > q2.bottom) continue; }
-      const b = get(e), w = e.offsetWidth || r.width, h = e.offsetHeight || r.height;
-      b.K = K; b.w = w; b.h = h; b.g = Math.min(K.k, 2 * K.cap / w);
-      b.cx = (K.left ? r.left - b.x + w / 2 : (r.left + r.right) / 2 - b.x); b.cy = (r.top + r.bottom) / 2 - b.y;
-      b.pop = !!e.closest('.actpop'); boxes.push(b);
-    }
-    const now2 = new Set(boxes);
-    for (const b of was) if (!now2.has(b) && b.s !== 1) { b.to = 1; moving.add(b); } // scrolled out of sight: let it shrink back
-  }
-  const dist = (b, x, y) => Math.hypot(Math.max(0, Math.abs(x - b.cx) - b.w / 2), Math.max(0, Math.abs(y - b.cy) - b.h / 2));
-  function aim() {
-    const top = over && over.closest && over.closest('.actpop, .modal, .ddmenu, .apop');
-    for (const b of boxes) {
-      let to = 1;
-      if (b.g && (!top || (b.pop && top.contains(b.e)))) { const f = Math.max(0, 1 - dist(b, mx, my) / b.K.R); to = 1 + b.g * f * f; }
-      if (held === b.e) to = 1 - Math.max(.04, b.g * 1.3);
-      b.to = to; if (Math.abs(to - b.s) > .0005) moving.add(b);
-    }
-    go();
-  }
-  function shock(x, y, power, from) {
-    const now = performance.now(); if (now - scanAt > 60) scan(now);
-    const reach = 260 + 240 * power;
-    for (const b of boxes) {
-      const d = Math.hypot(b.cx - x, b.cy - y) || 1, f = 1 - dist(b, x, y) / reach; if (f <= 0) continue;
-      const own = b.e === from || b.e.contains(from), P = b.K.push * f * f * Math.min(1.8, power) * (own ? .25 : 1);
-      b.hits.push({ at: now + dist(b, x, y) * .75, vx: (b.cx - x) / d * P * OM, vy: (b.cy - y) / d * P * OM, vs: -b.g * f * OM * power * .9,
-        vr: b.K.flat || b.K.left ? 0 : (Math.random() - .5) * f * power * 2 * OM * Math.min(7, 900 / b.w) });
-      moving.add(b);
-    }
-    go();
-  }
-  function go() { if (!running) { running = true; last = performance.now(); raf(tick); } }
-  function rest(b) { b.s = 1; b.x = b.y = b.r = b.vs = b.vx = b.vy = b.vr = 0; b.to = 1; b.hits.length = 0; b.e.style.scale = b.e.style.translate = b.e.style.rotate = ''; }
-  function tick() {
-    const now = performance.now(), dt = Math.min(.03, (now - last) / 1000); last = now;
-    let panels = false;
-    for (const b of moving) {
-      if (!live() || !b.e.isConnected) { rest(b); moving.delete(b); continue; }
-      for (let i = b.hits.length; i--;) if (now >= b.hits[i].at) { const h = b.hits.splice(i, 1)[0]; b.vx += h.vx; b.vy += h.vy; b.vs += h.vs; b.vr += h.vr; }
-      const step = (p, v, to) => { b[v] += (W2 * (to - b[p]) - DAMP * b[v]) * dt; b[p] += b[v] * dt; };
-      step('s', 'vs', b.to); step('x', 'vx', 0); step('y', 'vy', 0); step('r', 'vr', 0);
-      if (b.K.flat || b.K.push === 16) panels = true;
-      const still = !b.hits.length && Math.abs(b.vs) < .004 && Math.abs(b.s - b.to) < .0006 && Math.abs(b.x) + Math.abs(b.y) < .06 && Math.abs(b.vx) + Math.abs(b.vy) < 1 && Math.abs(b.r) < .03 && Math.abs(b.vr) < .4;
-      if (still) { const to = b.to; if (to === 1) rest(b); else { b.s = to; b.vs = b.x = b.y = b.vx = b.vy = b.r = b.vr = 0; } moving.delete(b); if (to === 1) continue; }
-      const z = b.e.style;
-      if (b.K.k) z.scale = Math.max(.5, b.s).toFixed(4);
-      z.translate = b.x || b.y ? b.x.toFixed(2) + 'px ' + b.y.toFixed(2) + 'px' : '';
-      z.rotate = b.r ? b.r.toFixed(2) + 'deg' : '';
-    }
-    if (panels && window.__wxPlace) window.__wxPlace(); // the hats ride along
-    if (moving.size) raf(tick); else running = false;
-  }
-  function calmDown() { for (const b of [...moving, ...boxes]) rest(b); moving.clear(); boxes = []; scanAt = 0; held = null; }
-
-  let moved = false;
-  addEventListener('pointermove', (ev) => {
-    if (!live() || ev.pointerType === 'touch') return;
-    const dx = ev.clientX - mx, dy = ev.clientY - my, sp = mx < -1e3 ? 0 : Math.hypot(dx, dy);
-    mx = ev.clientX; my = ev.clientY; over = ev.target;
-    if (sp > 9 && !onStage(over)) trail(mx, my, dx, dy, sp);
-    if (moved) return; moved = true;
-    raf(() => {
-      moved = false; if (!live()) return;
-      const now = performance.now(); if (now - scanAt > 200) scan(now);
-      // sweeping past tips the small boxes over a little
-      if (sp > 4 && !ev.buttons) for (const b of boxes) if (b.g && !b.K.flat && !b.K.left && dist(b, mx, my) < 12) { b.vr += Math.max(-1, Math.min(1, dx / 40)) * Math.min(40, 5000 / b.w); moving.add(b); }
-      aim();
-    });
-  }, { passive: true });
-  addEventListener('scroll', () => { if (live()) scanAt = 0; }, { capture: true, passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { mx = my = -1e4; over = null; if (live()) aim(); });
-
-  /* Light: bursts drawn on one canvas above the page, which takes no clicks and is only drawn while something is lit. Clicks on the
-     player itself make none, and light from beside it stays off it. */
-  const sky = document.createElement('canvas'), cx = sky.getContext('2d'); sky.className = 'fun-sky'; sky.hidden = true; sky.setAttribute('aria-hidden', 'true');
-  document.body.append(sky);
-  const lights = [], bits = []; let lit = false, litAt = 0, dark = true, combo = 0, comboAt = 0, trailAt = 0;
-  const RAINBOW = ['#ff4d6d', '#ff9e2c', '#ffe14d', '#4cf08a', '#35c8ff', '#a77bff', '#ff6be6'];
-  const pick = (a) => a[Math.random() * a.length | 0], rnd = (a, b) => a + Math.random() * (b - a);
-  const onStage = (e) => !!(e && e.closest && e.closest('#stage'));
-  const TINTS = [['.rm, .recbtn', '--rec'], ['.tbtn, .activate, .tcard, .chip.rt, .tr.rt .firebtn', '--t-trig'], ['.cam, .qa', '--qa'], ['.actpop, .actbtn', '--act'],
-    ['.firebtn, .chip', '--t-event'], ['.dd, .ddopt', '--t-enum'], ['.stepper', '--t-num'], ['.sw', '--t-bool']];
-  function rgb(v) { sky.style.color = v; const m = getComputedStyle(sky).color.match(/[\d.]+/g); return m && m.length >= 3 && !/color/.test(getComputedStyle(sky).color) ? m.slice(0, 3).map(Number) : [125, 147, 255]; }
-  function tint(e) { for (const [q, v] of TINTS) if (e && e.closest && e.closest(q)) return rgb(`var(${v})`); return rgb('var(--accent)'); }
-  function size() { const d = Math.min(2, devicePixelRatio || 1); sky.width = Math.round(innerWidth * d); sky.height = Math.round(innerHeight * d); }
-  function light() {
-    if (lit) return; lit = true; litAt = performance.now(); sky.hidden = false; size();
-    const b = rgb('var(--bg)'); dark = b[0] * .3 + b[1] * .59 + b[2] * .11 < 128; raf(draw);
-  }
-  function bit(o) { if (bits.length < 700) bits.push(Object.assign({ a: rnd(0, 6.3), va: rnd(-9, 9), g: 520, drag: 1.6, t: 0 }, o)); }
-  function burst(x, y, e, big) {
-    const now = performance.now(); combo = now - comboAt < 650 ? combo + 1 : 1; comboAt = now;
-    const wild = combo >= 3, power = (big ? 1.25 : .8) * Math.min(2.4, 1 + (combo - 1) * .16), c = tint(e), css = `rgb(${c})`;
-    const free = !!(e && e.closest && (onStage(e) || e.closest('.actpop, .modal, .ddmenu, .apop')));
-    const n = Math.round(9 + 5 * power), a0 = rnd(0, 6.3);
-    lights.push({ x, y, c, t: 0, life: .55 + .2 * power, R: 150 * power, free, wild, rays: Array.from({ length: n }, (_, i) => [a0 + i / n * 6.283 + rnd(-.12, .12), rnd(.6, 1.15), wild ? RAINBOW[i % 7] : css]) });
-    for (let i = 0, m = Math.round((big ? 30 : 16) * power); i < m; i++) { const a = rnd(0, 6.283), v = rnd(160, 720) * power; bit({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, life: rnd(.6, 1.3), r: rnd(3, 7.5) * (big ? 1.2 : 1), c: wild ? pick(RAINBOW) : Math.random() < .3 ? (dark ? '#fff' : css) : css, k: Math.random() < .55 ? 'star' : 'dot', free }); }
-    if (combo >= 4) lights.push({ x, y: y - 26, c, t: 0, life: .9, text: '×' + combo, col: RAINBOW[combo % 7], px: Math.min(64, 18 + combo * 3), free });
-    if (combo % 10 === 0) party();
-    light(); return power;
-  }
-  // every tenth click in a row: confetti from both bottom corners
-  function party() { for (let i = 0; i < 180; i++) { const l = i % 2; bit({ x: l ? 0 : innerWidth, y: innerHeight, vx: (l ? 1 : -1) * rnd(150, 1100), vy: -rnd(700, 1500), life: rnd(1.6, 2.8), r: rnd(4, 8), c: pick(RAINBOW), k: 'paper', g: 900, drag: .9 }); } shock(innerWidth / 2, innerHeight, 3, null); }
-  function trail(x, y, dx, dy, sp) {
-    const now = performance.now(); if (now - trailAt < 16) return; trailAt = now;
-    for (let i = 0; i < Math.min(3, sp / 14); i++) bit({ x: x - dx * Math.random(), y: y - dy * Math.random(), vx: dx * 2 + rnd(-40, 40), vy: dy * 2 + rnd(-40, 40), life: rnd(.25, .55), r: rnd(1.5, 3.6), c: pick(RAINBOW), k: 'star', g: 160 });
-    light();
-  }
-  function star(r) { cx.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .38 : r * 1.35, a = i * Math.PI / 4; cx.lineTo(Math.cos(a) * q, Math.sin(a) * q); } cx.closePath(); cx.fill(); }
-  function draw() {
-    const now = performance.now(), dt = Math.min(.034, (now - litAt) / 1000); litAt = now;
-    const d = sky.width / innerWidth; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, sky.width, sky.height);
-    if (!live()) { lights.length = bits.length = 0; }
-    if (!lights.length && !bits.length) { lit = false; sky.hidden = true; return; }
-    cx.setTransform(d, 0, 0, d, 0, 0);
-    const stage = document.getElementById('stage'), s = stage && stage.getBoundingClientRect();
-    for (const o of lights) o.t += dt / o.life;
-    for (const p of bits) { p.t += dt / p.life; const q = Math.exp(-p.drag * dt); p.vx *= q; p.vy = p.vy * q + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt; }
-    for (const L of [lights, bits]) for (let i = L.length; i--;) if (L[i].t >= 1) L.splice(i, 1);
-    for (const free of [false, true]) {
-      cx.save();
-      if (!free && s) { cx.beginPath(); cx.rect(0, 0, innerWidth, innerHeight); cx.rect(s.left, s.top, s.width, s.height); cx.clip('evenodd'); }
-      cx.globalCompositeOperation = dark ? 'lighter' : 'source-over'; cx.lineCap = 'round';
-      for (const o of lights) {
-        if (!!o.free !== free) continue;
-        const t = o.t, out = 1 - Math.pow(1 - t, 3), fade = 1 - t;
-        if (o.text) { cx.save(); cx.globalCompositeOperation = 'source-over'; cx.translate(o.x, o.y - 50 * out); cx.rotate(Math.sin(t * 18) * .16 * fade); const z = t < .18 ? t / .18 * 1.35 : 1 + .35 * Math.max(0, 1 - (t - .18) * 5); cx.scale(z, z); cx.globalAlpha = Math.min(1, fade * 2.5); cx.font = `800 ${o.px}px system-ui, sans-serif`; cx.textAlign = 'center'; cx.lineWidth = 5; cx.lineJoin = 'round'; cx.strokeStyle = 'rgba(0,0,0,.55)'; cx.strokeText(o.text, 0, 0); cx.fillStyle = o.col; cx.fillText(o.text, 0, 0); cx.restore(); continue; }
-        const g = cx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.R * (.5 + .7 * out)), c = o.c;
-        g.addColorStop(0, dark ? 'rgba(255,255,255,.95)' : `rgba(${c},.75)`); g.addColorStop(.18, `rgba(${c},.7)`); g.addColorStop(.5, `rgba(${c},.2)`); g.addColorStop(1, `rgba(${c},0)`);
-        cx.globalAlpha = fade * fade; cx.fillStyle = g; cx.beginPath(); cx.arc(o.x, o.y, o.R * 1.2, 0, 6.3); cx.fill();
-        for (const [k, w] of [[1, 5], [.62, 2.5]]) { cx.globalAlpha = fade * .8; cx.lineWidth = w * fade + .3; cx.strokeStyle = `rgb(${c})`; cx.beginPath(); cx.arc(o.x, o.y, Math.max(0, o.R * k * out), 0, 6.3); cx.stroke(); }
-        cx.lineWidth = 3.4 * fade + .3; cx.globalAlpha = Math.min(1, fade * 1.4);
-        for (const [a, l, col] of o.rays) { const r2 = o.R * 1.35 * l * out, r1 = r2 * Math.min(.96, .25 + t); cx.strokeStyle = col; cx.beginPath(); cx.moveTo(o.x + Math.cos(a) * r1, o.y + Math.sin(a) * r1); cx.lineTo(o.x + Math.cos(a) * r2, o.y + Math.sin(a) * r2); cx.stroke(); }
-      }
-      for (const p of bits) {
-        if (!!p.free !== free) continue;
-        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.globalAlpha = Math.min(1, (1 - p.t) * 2);
-        if (p.k === 'paper') { cx.globalCompositeOperation = 'source-over'; cx.scale(1, Math.cos(p.a * 2)); cx.fillRect(-p.r, -p.r * .6, p.r * 2, p.r * 1.2); }
-        else if (p.k === 'star') star(p.r * (1 - p.t * .6)); else { cx.beginPath(); cx.arc(0, 0, p.r * .6 * (1 - p.t * .5), 0, 6.3); cx.fill(); }
-        cx.restore();
-      }
-      cx.restore();
-    }
-    raf(draw);
-  }
-
-  const HOT = 'button, a, label, select, input, .btn, .thumb, .athumb, [role=button]', FIRE = '.tbtn, .activate, .tcard, .firebtn, .chip';
-  // A pressed button shrinks, so letting go near its old edge lands outside it and the browser sends it no click. If the pointer is
-  // still where the button was when pressed, and it hears no click, click it.
-  let tap = null;
-  const canvasOf = (e) => e && e.tagName === 'CANVAS' && onStage(e);
-  addEventListener('pointerdown', (ev) => {
-    const e = ev.target; if (!live() || ev.button > 0 || !e.closest || canvasOf(e)) return;
-    const bt = e.closest('button, label.btn'); tap = bt && !bt.disabled ? { b: bt, r: bt.getBoundingClientRect(), id: ev.pointerId, hit: false } : null;
-    const hot = e.closest(HOT), big = !!e.closest(FIRE);
-    const box = e.closest(ALL); held = box && (!hot || hot === box) ? box : null;
-    const power = burst(ev.clientX, ev.clientY, e, big);
-    shock(ev.clientX, ev.clientY, power * (big ? 1.1 : hot ? .8 : .6), e);
-    if (held) aim();
-  }, { capture: true, passive: true });
-  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => {
-    if (!held) return; const b = st.get(held); held = null;
-    if (b && live()) { b.vs += (b.g || 0) * OM * 1.6; moving.add(b); aim(); }
-  }, { capture: true, passive: true });
-  addEventListener('pointercancel', () => (tap = null), true);
-  addEventListener('click', (ev) => { if (tap && tap.b.contains(ev.target)) tap.hit = true; }, true);
-  addEventListener('pointerup', (ev) => {
-    const t = tap, x = ev.clientX, y = ev.clientY; if (!t || t.id !== ev.pointerId) return;
-    if (x < t.r.left || x > t.r.right || y < t.r.top || y > t.r.bottom) { tap = null; return; }
-    setTimeout(() => { if (tap === t) tap = null; if (!t.hit && t.b.isConnected && live()) t.b.click(); }, 30);
-  }, { capture: true, passive: true });
-  // pressed with the keyboard: the light comes from the middle of the button
-  addEventListener('click', (ev) => {
-    if (!live() || !ev.isTrusted || ev.detail !== 0) return;
-    const e = ev.target.closest && ev.target.closest('button, a'); if (!e) return;
-    const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    shock(x, y, burst(x, y, e, e.matches(FIRE)), e);
-  }, true);
-  addEventListener('resize', () => { scanAt = 0; if (lit) size(); });
-  window.__fun = { on: () => on, born };
-  function apply() {
-    root.classList.toggle('fun', on);
-    if (!live()) calmDown();
-    if (!btn) return;
-    btn.setAttribute('aria-pressed', String(on));
-    btn.title = 'Fun animations: everything bounces, clicks burst with light' + (calm.matches ? ' (paused: your system asks for reduced motion)' : '');
-  }
-  if (btn) btn.addEventListener('click', () => {
-    on = !on; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
-    // flashes that already played keep their class: clear it, or switching would play them all again
-    for (const c of ['fired', 'changed', 'located', 'new', 'born']) document.querySelectorAll('.' + c).forEach((e) => e.classList.remove(c));
-    apply();
-    born(document.querySelectorAll('.bar .btn, .bar select, .bar .tog')); // a wave through the top bar says it is on
-    if (live()) { party(); light(); }
-  });
-  if (calm.addEventListener) calm.addEventListener('change', apply);
-  apply();
-})();
-</script>
-<script>
 /* Winter theme: decoration only. Santa hats, string lights and snow are drawn on a fixed layer above the page that never
    takes clicks. Snow stays off the player. Nothing in the .riv or the runtime changes: snow runs on the real requestAnimationFrame, outside the
    runtime's frame timing, and the whole layer hides while the tab is being recorded. The snowflake button turns it off. */
@@ -3675,7 +3386,6 @@ if (!RT) showMsg('The Rive runtime did not load from unpkg.com. Check the networ
     }
   }
   let pending = false;
-  window.__wxPlace = () => schedule(); // the fun animations move the panels: keep the hats on them
   function schedule() { if (pending || !on) return; pending = true; raf(() => { pending = false; place(); lightsFit(); }); }
 
   /* string lights along the top of the page */
